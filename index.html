@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<script>(function(){try{var t=localStorage.getItem("rkasir-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+<link rel="icon" href="data:," />
+<title>R-kasir — Aplikasi Kasir untuk Warung & UMKM</title>
+<meta name="description" content="R-kasir adalah aplikasi kasir (POS) Android untuk warung dan UMKM Indonesia. Kasir, stok, kasbon, pengeluaran, laporan, dan cadangan cloud. Rp10.000/bulan." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#F7F3E8;
+    --bg-2:#EFE8D5;
+    --surface:#FFFFFF;
+    --surface-2:#F3EEE0;
+    --ink:#16241C;
+    --ink-2:#40584B;
+    --muted:#6B7F72;
+    --line:#E2D9BF;
+    --brand:#19B24B;
+    --brand-dark:#0E9439;
+    --brand-soft:#D3F7DF;
+    --amber:#A97A24;
+    --amber-soft:#F7ECD2;
+    --amber-ink:#7A5514;
+    --dark-panel:#0C6B33;
+    --dark-panel-2:#149447;
+    --radius:18px;
+    --shadow:0 12px 32px rgba(12,107,51,.12);
+    --shadow-lg:0 24px 56px rgba(12,107,51,.20);
+  }
+  :root[data-theme="dark"]{
+      color-scheme:dark;
+      --bg:#07150D;
+      --bg-2:#0B2115;
+      --surface:#12291D;
+      --surface-2:#1A3628;
+      --ink:#E6F4EA;
+      --ink-2:#B7D1C0;
+      --muted:#8AA99A;
+      --line:#234233;
+      --brand:#4ADE80;
+      --brand-dark:#86EFAC;
+      --brand-soft:#166534;
+      --amber:#E3B95C;
+      --amber-soft:#2E2410;
+      --amber-ink:#FCD34D;
+      --dark-panel:#041209;
+      --dark-panel-2:#071F12;
+      --shadow:0 12px 32px rgba(0,0,0,.35);
+      --shadow-lg:0 24px 56px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button,[role="button"],select,summary,input,textarea{font:inherit}
+  button,[role="button"],select,summary{ min-height:44px; }
+  input,textarea{ min-height:44px; }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .logo-mark{width:40px;height:40px;border-radius:11px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none;box-shadow:0 6px 16px rgba(25,178,75,.42)}
+  .logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em;line-height:1}
+  .nav-links{display:none;gap:6px;align-items:center}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--ink-2);padding:10px 13px;border-radius:999px}
+  .nav-links a:hover{background:var(--surface-2);color:var(--ink)}
+  @media(min-width:860px){.nav-links{display:flex}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s ease, background .15s ease;white-space:nowrap}
+  .btn:active{transform:scale(.98)}
+  .btn-brand{background:var(--brand);color:#fff}
+  .btn-brand:hover{background:var(--brand-dark)}
+  :root[data-theme="dark"] .btn-brand{color:#052E16}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .btn-sm{padding:9px 17px;font-size:14px}
+  .nav-actions{display:flex;align-items:center;gap:10px;flex:none}
+  .theme-toggle{width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;padding:0}
+  .theme-toggle:hover{border-color:var(--brand);color:var(--brand)}
+  .theme-toggle .ic-sun{display:none}
+  :root[data-theme="dark"] .theme-toggle .ic-sun{display:block}
+  :root[data-theme="dark"] .theme-toggle .ic-moon{display:none}
+  .btn-amber{background:#F59E0B;color:#231400}
+  .btn-amber:hover{background:#D97706;color:#fff}
+  /* HERO */
+  .hero{padding:52px 0 28px;overflow:hidden}
+  .hero-grid{display:grid;gap:44px;align-items:center}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.08fr .92fr}}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
+  h1{font-size:42px;line-height:1.06;letter-spacing:-.03em;margin:18px 0 16px;font-weight:800}
+  h1 .hl{color:var(--brand);box-shadow:inset 0 -0.42em 0 var(--brand-soft)}
+  @media(min-width:640px){h1{font-size:56px}}
+  .lead{font-size:17.5px;color:var(--ink-2);margin:0 0 26px;max-width:34em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;color:var(--muted);font-weight:600}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .check{width:17px;height:17px;flex:none;color:var(--brand)}
+  /* Phone mock */
+  .phone-zone{display:flex;justify-content:center;position:relative}
+  .phone-zone::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--brand-soft);top:8%;z-index:0}
+  .phone{position:relative;z-index:1;width:min(330px,88vw);background:#0A1F14;border-radius:38px;padding:10px;box-shadow:var(--shadow-lg)}
+  .phone-screen{border-radius:29px;overflow:hidden}
+  /* App screen recreation (mengikuti tampilan asli R-kasir) */
+  .app-screen{--anavy:#0A365D;--anavy2:#155A96;--ablue:#2F80ED;--acream:#F5F1E3;--aline:#E4DCC6;--aink:#1C2733;--amut:#71808F;--agold:#C08A2D;--ared:#D94848;background:var(--acream);color:var(--aink);font-size:12px;line-height:1.45;text-align:left}
+  .app-status{display:flex;justify-content:space-between;padding:9px 16px 2px;font-size:10.5px;font-weight:700;color:#71808F}
+  .app-top{display:flex;align-items:center;gap:9px;padding:10px 13px 9px}
+  .app-store-ic{width:34px;height:34px;border-radius:10px;background:var(--anavy);color:#fff;display:grid;place-items:center;flex:none}
+  .app-top b{font-size:14px;display:block;line-height:1.2}
+  .app-top .sub{font-size:10.5px;color:var(--amut)}
+  .app-pill{margin-left:auto;background:#D9E8F8;color:#0A365D;font-weight:700;font-size:10.5px;padding:4px 10px;border-radius:999px;flex:none}
+  .app-bell{position:relative;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--aline);display:grid;place-items:center;color:#33475C;flex:none}
+  .app-bell i{position:absolute;top:-4px;right:-4px;background:#E5484D;color:#fff;font-size:9px;font-style:normal;font-weight:800;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+  .app-omzet{margin:2px 12px 10px;background:linear-gradient(155deg,var(--anavy2),#062A4D);color:#fff;border-radius:16px;padding:13px 14px 12px}
+  .app-omzet .lab{opacity:.78;font-size:11px;display:flex;justify-content:space-between;align-items:center}
+  .app-omzet .chip{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 9px;font-size:10px;font-weight:600;opacity:1}
+  .app-omzet .amt{font-size:25px;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-top:2px}
+  .app-omzet .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.18);margin:10px 0 9px}
+  .app-omzet .bar i{display:block;height:100%;width:42%;border-radius:99px;background:#4AA8FF}
+  .app-omzet .row{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;gap:8px}
+  .app-omzet .go{background:#fff;color:var(--anavy);font-weight:700;border-radius:999px;padding:6px 12px;font-size:11px;flex:none}
+  .app-chips{display:flex;gap:6px;padding:0 12px 10px}
+  .app-chip{flex:none;display:inline-flex;gap:5px;align-items:center;background:#fff;border:1px solid var(--aline);border-radius:999px;padding:6px 10px;font-weight:600;font-size:10.5px;color:#33475C}
+  .app-chip.on{background:var(--anavy);color:#fff;border-color:var(--anavy)}
+  .app-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 10px}
+  .app-mini{background:#fff;border:1px solid var(--aline);border-radius:14px;padding:10px 11px}
+  .app-mini .lab{display:flex;gap:6px;align-items:center;color:var(--amut);font-size:10.5px;font-weight:600}
+  .app-mini .lab .ic{width:22px;height:22px;border-radius:7px;background:#DCE9F7;color:#155A96;display:grid;place-items:center;flex:none}
+  .app-mini .val{font-size:16.5px;font-weight:800;margin-top:4px;letter-spacing:-.01em}
+  .app-mini .sub{font-size:10.5px;color:var(--ablue);font-weight:600}
+  .app-mini .sub.red{color:var(--ared)}
+  .app-sec{background:#fff;border:1px solid var(--aline);border-radius:14px;margin:0 12px 10px;padding:11px 12px}
+  .app-sec h5{margin:0 0 6px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .app-sec h5 .lg{font-size:9.5px;font-weight:600;color:var(--amut);display:flex;gap:8px}
+  .app-sec h5 .lg b{font-weight:700}
+  .app-nav{display:flex;justify-content:space-around;background:var(--anavy);color:#93AEC2;padding:8px 4px 10px;font-size:9.5px;font-weight:600}
+  .app-nav div{display:grid;justify-items:center;gap:2px;flex:1}
+  .app-nav .on{color:#fff}
+  .app-nav .on::after{content:"";width:16px;height:3px;border-radius:99px;background:#4AA8FF}
+  .app-head-navy{background:linear-gradient(180deg,var(--anavy2),var(--anavy));color:#fff;padding:12px 13px 12px;border-radius:0 0 18px 18px;margin-bottom:10px}
+  .app-head-navy .ttl{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .app-head-navy b{font-size:16.5px;line-height:1.15;display:block}
+  .app-head-navy .sub{font-size:10.5px;opacity:.75}
+  .app-head-navy .acts{display:flex;gap:6px;align-items:center;flex:none}
+  .app-jc{display:inline-flex;gap:5px;align-items:center;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;font-size:10.5px;font-weight:700}
+  .app-cart{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+  .app-search{display:flex;gap:7px;align-items:center;background:rgba(255,255,255,.16);border-radius:999px;padding:8px 12px;color:#D3E6F7;font-size:11.5px;margin-top:10px}
+  .app-search.light{background:#fff;border:1px solid var(--aline);color:var(--amut);margin:0 12px 10px}
+  .app-title{padding:12px 13px 8px}
+  .app-title b{font-size:17px;display:block;line-height:1.2}
+  .app-title .sub{font-size:11px;color:var(--amut)}
+  .app-prod{display:flex;gap:10px;background:#fff;border:1px solid var(--aline);border-radius:14px;margin:0 12px 8px;padding:10px 11px;align-items:center}
+  .app-prod .ph{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:none}
+  .app-prod .info{flex:1;min-width:0}
+  .app-prod b{font-size:12.5px;line-height:1.3;display:block}
+  .app-prod .star{color:var(--agold);font-size:11px}
+  .app-prod .meta{color:var(--amut);font-size:10.5px}
+  .app-prod .meta.red{color:var(--ared);font-weight:600}
+  .app-prod .price{color:#155A96;font-weight:700;font-family:"JetBrains Mono",monospace;font-size:12px;margin-top:1px}
+  .app-prod .cat{color:var(--amut);font-size:10.5px}
+  .app-plus{width:27px;height:27px;border-radius:50%;background:var(--anavy);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:600;flex:none;line-height:1}
+  .app-stockpill{background:#DCE9F7;color:#155A96;border-radius:999px;font-size:10px;font-weight:700;padding:3px 8px;flex:none}
+  .app-stockpill.red{background:#FDE3E3;color:#B32626}
+  .app-actions{display:flex;gap:6px;margin:9px 0 1px}
+  .app-actions span{flex:1;text-align:center;border:1px solid var(--aline);border-radius:999px;padding:5px 0;font-size:10.5px;font-weight:600;color:#155A96;background:#fff}
+  .app-lr{display:flex;justify-content:space-between;gap:8px;padding:3.5px 0;font-size:11.5px}
+  .app-lr .v{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
+  .app-lr .neg{color:var(--ared)}
+  .app-lr .pos{color:var(--ablue)}
+  .app-lr.total{border-top:1px solid var(--aline);margin-top:5px;padding-top:7px;font-weight:700}
+  .app-btnrow{display:flex;gap:8px;margin:0 12px 10px}
+  .app-btn{flex:1;text-align:center;border-radius:999px;padding:8px 6px;font-weight:700;font-size:11.5px;border:1px solid var(--aline);background:#fff;color:#155A96}
+  .app-btn.fill{background:var(--anavy);color:#fff;border-color:var(--anavy)}
+  .app-prof{margin:2px 12px 10px;background:linear-gradient(155deg,var(--anavy2),#062A4D);color:#fff;border-radius:16px;padding:13px 14px;display:flex;gap:10px;align-items:center}
+  .app-prof .ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+  .app-prof b{font-size:14.5px;display:block;line-height:1.2}
+  .app-prof .sub{font-size:10.5px;opacity:.78}
+  .app-prof .role{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 8px;font-size:9.5px;font-weight:700;margin-top:4px}
+  .app-prof .ubah{margin-left:auto;background:#2F8CFF;color:#fff;font-weight:700;font-size:11px;border-radius:999px;padding:7px 12px;flex:none}
+  .app-sec-title{font-size:12px;font-weight:700;color:#155A96;margin:4px 14px 6px}
+  .app-setrow{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #EFE9D6}
+  .app-setrow:last-child{border-bottom:none;padding-bottom:2px}
+  .app-setrow:first-child{padding-top:2px}
+  .app-setrow .ic{width:30px;height:30px;border-radius:9px;background:#DCE9F7;color:#155A96;display:grid;place-items:center;flex:none}
+  .app-setrow .tx{flex:1;min-width:0}
+  .app-setrow b{font-size:12px;display:block;line-height:1.25}
+  .app-setrow .tx span{font-size:10.5px;color:var(--amut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app-setrow .tag{background:#DCE9F7;color:#155A96;border-radius:999px;font-size:9.5px;font-weight:700;padding:3px 8px;flex:none}
+  .app-setrow .chev{color:#9AA9B5;flex:none}
+  .float-chip{position:absolute;z-index:2;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;display:flex;gap:9px;align-items:center}
+  .float-chip small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+  .chip-1{top:4%;left:0}
+  .chip-2{bottom:9%;right:0}
+  @media(min-width:1100px){.chip-1{left:-26px}.chip-2{right:-18px}}
+  @media(max-width:520px){.chip-1{left:-4px}.chip-2{right:-4px}}
+  /* STRIP */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+  .strip-in{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+  @media(min-width:860px){.strip-in{grid-template-columns:repeat(3,1fr)}}
+  .stat{padding:20px 18px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:none}
+  @media(max-width:859px){.stat:nth-child(3){border-left:none;grid-column:1/-1}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+  .stat b{font-size:21px;letter-spacing:-.02em;display:block;line-height:1.15}
+  .stat span{font-size:13px;color:var(--muted);font-weight:600}
+  /* SECTIONS */
+  section{padding:64px 0}
+  .sec-head{max-width:640px;margin-bottom:34px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:0 0 10px}
+  h2{font-size:31px;line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;font-weight:800}
+  @media(min-width:640px){h2{font-size:37px}}
+  .sec-head p{color:var(--ink-2);margin:0;font-size:16.5px}
+  /* Features */
+  .feat-grid{display:grid;gap:14px}
+  @media(min-width:640px){.feat-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.feat-grid{grid-template-columns:repeat(4,1fr)}}
+  .feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
+  .feat .ic{width:46px;height:46px;border-radius:13px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+  .feat h3{margin:0 0 7px;font-size:17px;letter-spacing:-.01em}
+  .feat p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  .feat.wide{grid-column:span 1}
+  @media(min-width:1024px){.feat.wide{grid-column:span 2}}
+  /* Screens tabs */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tab{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  :root[data-theme="dark"] .tab[aria-selected="true"]{color:#052E16}
+  .screen-panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:22px;box-shadow:var(--shadow)}
+  @media(min-width:860px){.screen-panel{grid-template-columns:1fr 1fr;align-items:center;padding:34px}}
+  .screen-panel h3{font-size:22px;margin:0 0 10px;letter-spacing:-.02em}
+  .screen-panel p{color:var(--ink-2);margin:0 0 14px}
+  .screen-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .screen-panel li{display:flex;gap:10px;font-size:15px;color:var(--ink-2)}
+  .screen-panel li svg{flex:none;margin-top:3px}
+  .mock{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:13.5px}
+  .mock .app-screen{border-radius:17px;overflow:hidden;border:1px solid #E4DCC6;box-shadow:0 12px 28px rgba(10,54,93,.16);max-width:332px;margin:0 auto}
+  .mock-row{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:8px}
+  .mock-row:last-child{margin-bottom:0}
+  .mock-row b{display:block;line-height:1.3;font-size:13.5px}
+  .mock-row span{color:var(--muted);font-size:12px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark)}
+  .badge.amber{background:var(--amber-soft);color:var(--amber-ink)}
+  .badge.red{background:#FDE8E8;color:#9B1C1C}
+  :root[data-theme="dark"] .badge.red{background:#3A1717;color:#FCA5A5}
+  /* Steps */
+  .steps{display:grid;gap:14px}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;position:relative}
+  .step .num{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+  .step h3{margin:0 0 8px;font-size:17.5px}
+  .step p{margin:0;color:var(--ink-2);font-size:15px}
+  .serial-demo{font-family:"JetBrains Mono",monospace;font-weight:700;background:var(--dark-panel);color:#D1FAE5;border-radius:12px;padding:13px 15px;letter-spacing:.06em;font-size:15px;text-align:center;margin-top:14px;word-break:break-all}
+  /* Pricing */
+  .price-band{background:var(--dark-panel);color:#EAF4EF;border-radius:26px;padding:36px 26px;position:relative;overflow:hidden}
+  @media(min-width:860px){.price-band{padding:48px}}
+  .price-grid{display:grid;gap:30px}
+  @media(min-width:960px){.price-grid{grid-template-columns:1.05fr .95fr;gap:44px}}
+  .price-band h2{color:#fff}
+  .price-band .kicker{color:#4ADE80}
+  .price-band p{color:#B9D2C7}
+  .price-big{display:flex;align-items:baseline;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+  .price-big .rp{font-size:22px;font-weight:700;color:#86EFAC}
+  .price-big .amt{font-size:58px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff}
+  .price-big .per{color:#B9D2C7;font-weight:600}
+  .incl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px}
+  .incl li{display:flex;gap:11px;font-size:15.5px;color:#EAF4EF}
+  .incl svg{flex:none;margin-top:3px;color:#4ADE80}
+  .calc{background:#fff;color:#16241C;border-radius:20px;padding:24px}
+  :root[data-theme="dark"] .calc{background:#F6F9F7}
+  .calc h3{margin:0 0 4px;font-size:18px}
+  .calc p{color:#5A7263;font-size:14px;margin:0 0 16px}
+  .dur-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+  .dur{border:1.5px solid #CBDACF;background:#fff;border-radius:13px;padding:10px 4px;cursor:pointer;text-align:center;font-weight:700;font-size:14px;color:#40584B;line-height:1.25}
+  .dur small{display:block;font-weight:600;font-size:11.5px;color:#6B7F72}
+  .dur[aria-pressed="true"]{border-color:#19B24B;background:#D3F7DF;color:#0C6B33}
+  .calc-total{display:flex;justify-content:space-between;align-items:center;background:#E2F9E9;border-radius:13px;padding:14px 16px;margin-bottom:16px}
+  .calc-total span{font-size:13.5px;font-weight:600;color:#5A7263}
+  .calc-total b{font-size:23px;letter-spacing:-.02em}
+  .calc .btn{width:100%}
+  .calc-note{font-size:12.5px;color:#6B7F72;text-align:center;margin-top:11px}
+  /* Order form */
+  .order-grid{display:grid;gap:22px}
+  @media(min-width:960px){.order-grid{grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}}
+  .order-steps{list-style:none;counter-reset:os;margin:0;padding:0;display:grid;gap:16px}
+  .order-steps li{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .order-steps .n{counter-increment:os;flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-weight:800;font-size:15px}
+  .order-steps b{display:block;margin-bottom:3px}
+  .order-steps p{margin:0;color:var(--ink-2);font-size:14.5px}
+  .form-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+  .form-card h3{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
+  .form-card>p{margin:0 0 20px;color:var(--ink-2);font-size:14.5px}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--bg);color:var(--ink)}
+  .field textarea{min-height:74px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+  .form-row{display:grid;gap:15px}
+  @media(min-width:560px){.form-row{grid-template-columns:1fr 1fr}}
+  .form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .mail-preview{background:var(--surface-2);border:1px dashed var(--line);border-radius:13px;padding:14px 15px;font-size:13.5px;color:var(--ink-2);white-space:pre-wrap;word-break:break-word;margin-top:16px;display:none}
+  .mail-preview.show{display:block}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:99;transition:transform .3s ease;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  /* Update band */
+  .update-band{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:20px;align-items:center}
+  @media(min-width:860px){.update-band{grid-template-columns:auto 1fr auto;padding:34px}}
+  .update-ic{width:58px;height:58px;border-radius:17px;background:var(--amber-soft);color:var(--amber);display:grid;place-items:center}
+  .update-band h3{margin:0 0 6px;font-size:20px}
+  .update-band p{margin:0;color:var(--ink-2);font-size:15px;max-width:44em}
+  .ver-chip{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:11px 14px;text-align:center;line-height:1.5}
+  /* Download */
+  .download-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow);display:grid;gap:22px;align-items:center;margin-bottom:16px}
+  @media(min-width:860px){.download-card{grid-template-columns:auto 1fr auto;padding:34px}}
+  .download-ic{width:58px;height:58px;border-radius:17px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .download-card h3{margin:0 0 6px;font-size:20px}
+  .download-card p{margin:0;color:var(--ink-2);font-size:15px;max-width:46em}
+  .download-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  .download-actions{display:grid;gap:9px;justify-items:stretch;text-align:center;min-width:min(240px,100%)}
+  .download-actions small{color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.4}
+  /* FAQ */
+  .faq{max-width:780px;margin:0 auto;display:grid;gap:10px}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+  .faq summary{cursor:pointer;font-weight:700;font-size:16px;padding:17px 20px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .arr{flex:none;color:var(--brand);transition:transform .2s}
+  .faq details[open ] summary .arr{transform:rotate(180deg)}
+  .faq .a{padding:0 20px 18px;color:var(--ink-2);font-size:15px}
+  .faq .a p{margin:0}
+  /* Footer CTA */
+  .final{background:var(--brand);border-radius:26px;padding:40px 26px;text-align:center;color:#fff}
+  @media(min-width:860px){.final{padding:54px}}
+  .final h2{color:#fff;margin-bottom:10px}
+  .final p{color:rgba(255,255,255,.88);max-width:36em;margin:0 auto 24px}
+  .final .btn{background:#fff;color:#0E9439}
+  .final .btn:hover{background:#D3F7DF}
+  footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+  footer a{font-weight:600;color:var(--ink-2)}
+  .mono{font-family:"JetBrains Mono",monospace}
+</style>
+<style id="ios-theme">
+  /* ===== Tema iOS / iPhone terbaru: kaca bening, sudut membulat, Dynamic Island ===== */
+  :root{
+    --bg:#F5F5F7; --bg-2:#E8E8ED; --surface:#FFFFFF; --surface-2:#F5F5F7;
+    --ink:#1D1D1F; --ink-2:#3A3A3C; --muted:#6E6E73; --line:#E1E1E6;
+    --brand:#0E9F42; --brand-dark:#0A7D33; --brand-soft:#E2F6E8;
+    --amber:#9A6E14; --amber-soft:#FBF0D3; --amber-ink:#7A5514;
+    --dark-panel:#000000; --dark-panel-2:#1D1D1F;
+    --radius:24px;
+    --shadow:0 10px 34px rgba(0,0,0,.07);
+    --shadow-lg:0 30px 70px rgba(0,0,0,.16);
+  }
+  :root[data-theme="dark"]{
+    --bg:#000000; --bg-2:#1C1C1E; --surface:#1C1C1E; --surface-2:#2C2C2E;
+    --ink:#F5F5F7; --ink-2:#C7C7CC; --muted:#8E8E93; --line:#38383A;
+    --brand:#30D158; --brand-dark:#30D158; --brand-soft:#0E3D1E;
+    --amber:#E3B95C; --amber-soft:#2E2410; --amber-ink:#FCD34D;
+    --dark-panel:#000000; --dark-panel-2:#1D1D1F;
+    --shadow:0 12px 34px rgba(0,0,0,.5);
+    --shadow-lg:0 30px 70px rgba(0,0,0,.6);
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif;letter-spacing:-.011em}
+  section{scroll-margin-top:84px;padding:72px 0}
+  h1{letter-spacing:-.04em}
+  @media(min-width:640px){h1{font-size:60px}}
+  h2{letter-spacing:-.032em}
+  /* Navigasi kaca (frosted glass) */
+  .nav{background:color-mix(in srgb, var(--bg) 72%, transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid color-mix(in srgb, var(--line) 60%, transparent)}
+  .logo-mark{background:linear-gradient(180deg,#35C95C,#0E9F42);border-radius:12px;box-shadow:0 6px 16px rgba(14,159,66,.35), inset 0 1px 0 rgba(255,255,255,.45)}
+  .theme-toggle{background:color-mix(in srgb, var(--surface) 78%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  /* Tombol ala iOS */
+  .btn{box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .18s cubic-bezier(.2,.7,.3,1), background .18s ease, box-shadow .18s ease}
+  .btn-brand{background:linear-gradient(180deg,#35C95C,#0E9F42);box-shadow:0 8px 20px rgba(14,159,66,.30), inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-brand:hover{background:linear-gradient(180deg,#2DB551,#0A7D33)}
+  .btn-ghost{background:color-mix(in srgb, var(--surface) 78%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .pill{background:color-mix(in srgb, var(--surface) 80%, transparent);border:1px solid var(--line);color:var(--ink-2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .pill .dot{box-shadow:0 0 0 0 rgba(48,209,88,.45);animation:iosPulse 2.4s ease-out infinite}
+  @keyframes iosPulse{70%{box-shadow:0 0 0 7px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
+  .hero{padding:64px 0 36px}
+  /* ===== Bingkai iPhone: titanium, tombol fisik, Dynamic Island ===== */
+  .phone-zone::before{background:transparent;border:1px solid var(--line);width:400px;height:400px;top:4%}
+  .phone{width:min(338px,90vw);background:linear-gradient(150deg,#E3E3E8,#8E8E96 28%,#F2F2F5 52%,#7C7C84 78%,#D9D9DE);border-radius:58px;padding:11px;box-shadow:0 44px 90px rgba(15,23,42,.30),0 6px 18px rgba(15,23,42,.18),inset 0 1px 1px rgba(255,255,255,.8),inset 0 -1px 2px rgba(0,0,0,.35);animation:iosFloat 7s ease-in-out infinite}
+  @keyframes iosFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+  .phone-btn{position:absolute;width:3.5px;border-radius:3px;background:linear-gradient(90deg,#9A9AA2,#5C5C63);z-index:0}
+  .pb-action{left:-3px;top:118px;height:30px}
+  .pb-volup{left:-3px;top:164px;height:52px}
+  .pb-voldown{left:-3px;top:224px;height:52px}
+  .pb-power{left:auto;right:-3px;top:172px;height:84px;background:linear-gradient(270deg,#9A9AA2,#5C5C63)}
+  .phone-screen{position:relative;border-radius:47px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.85)}
+  .phone-screen::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:92px;height:27px;background:#000;border-radius:999px;z-index:7}
+  .phone-screen::after{content:"";position:absolute;top:20px;left:calc(50% + 27px);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2E3A5C,#05070D 70%);z-index:8}
+  /* Bar status iOS */
+  .app-status{display:flex;justify-content:space-between;align-items:center;padding:13px 24px 2px;font-size:13.5px;font-weight:600;color:#14181D;letter-spacing:.01em}
+  .app-status-ic{display:inline-flex;align-items:center;gap:6px}
+  /* ===== Layar aplikasi bergaya iOS ===== */
+  .app-screen{--acream:#F2F2F7;--aline:#E4E4EA;--aink:#1D1D1F;--amut:#6E6E73;position:relative;padding-bottom:16px}
+  .app-screen::after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:110px;height:4.5px;border-radius:99px;background:rgba(20,20,25,.85);z-index:6}
+  .app-omzet{border-radius:24px;background:linear-gradient(155deg,#1D63A8,#0A365D 58%,#062A4D);box-shadow:0 12px 26px rgba(10,54,93,.28);padding:15px 15px 13px}
+  .app-mini,.app-sec{border-radius:20px;border-color:rgba(20,30,50,.05);box-shadow:0 1px 4px rgba(20,30,50,.05)}
+  .app-prod{border-radius:20px;border-color:rgba(20,30,50,.05);box-shadow:0 1px 4px rgba(20,30,50,.05)}
+  .app-prod .ph{border-radius:14px}
+  .app-chip{border-color:rgba(20,30,50,.06);box-shadow:0 1px 3px rgba(20,30,50,.05)}
+  .app-chip.on{background:#1D1D1F;border-color:#1D1D1F;color:#fff}
+  .app-plus{background:linear-gradient(180deg,#35C95C,#0E9F42)}
+  .app-head-navy{border-radius:0 0 26px 26px;background:linear-gradient(180deg,#1D63A8,#0A365D)}
+  .app-prof{border-radius:24px;background:linear-gradient(155deg,#1D63A8,#062A4D);box-shadow:0 12px 26px rgba(10,54,93,.25)}
+  .app-store-ic{border-radius:11px}
+  .app-bell{box-shadow:0 1px 4px rgba(20,30,50,.06)}
+  .app-mini .lab .ic{border-radius:8px}
+  .app-setrow .ic{border-radius:10px}
+  /* Tab bar kaca melayang ala iOS */
+  .app-nav{background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(20,30,50,.05);box-shadow:0 10px 30px rgba(10,30,60,.14);border-radius:999px;margin:2px 12px 0;padding:8px 6px;color:#8E8E93}
+  .app-nav .on{color:#0A7D33}
+  .app-nav .on::after{background:#0E9F42}
+  /* Mockup di tab Tampilan: iPhone penuh — frame titanium, tombol fisik, Dynamic Island, bar status iOS, indikator home */
+  .mock{background:linear-gradient(180deg,#E9E9EE,#F4F4F6)}
+  :root[data-theme="dark"] .mock{background:linear-gradient(180deg,#26262A,#1C1C1E)}
+  .iphone{position:relative;width:min(344px,100%);margin:0 auto;background:linear-gradient(150deg,#ECECF0,#8E8E96 26%,#F5F5F8 50%,#78787F 76%,#DCDCE1);border-radius:56px;padding:11px;box-shadow:0 34px 64px rgba(15,23,42,.30),0 6px 16px rgba(15,23,42,.18),inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 2px rgba(0,0,0,.35)}
+  .iphone .phone-btn{width:4px;border-radius:3px;background:linear-gradient(90deg,#C2C2CA,#55555D);box-shadow:-1px 0 2px rgba(0,0,0,.4)}
+  .iphone .pb-action{left:-3.5px;top:104px;height:30px}
+  .iphone .pb-volup{left:-3.5px;top:150px;height:54px}
+  .iphone .pb-voldown{left:-3.5px;top:212px;height:54px}
+  .iphone .pb-power{left:auto;right:-3.5px;top:158px;height:88px;background:linear-gradient(270deg,#C2C2CA,#55555D);box-shadow:1px 0 2px rgba(0,0,0,.4)}
+  .iphone-screen{position:relative;border-radius:45px;overflow:hidden;background:#000;box-shadow:inset 0 0 0 2px rgba(0,0,0,.9)}
+  .iphone-screen::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:104px;height:29px;background-color:#000;background-image:radial-gradient(circle at calc(100% - 18px) 50%,#33477A 0 3.5px,#0A0F1E 5px 6.5px,transparent 7.5px);border-radius:999px;z-index:8;box-shadow:0 0 0 .5px rgba(255,255,255,.07),0 2px 8px rgba(0,0,0,.25)}
+  .iphone .app-screen{border:none;border-radius:0;box-shadow:none;max-width:none;margin:0}
+  .iphone .app-status{padding:14px 26px 4px;font-size:13px}
+  /* Kartu & panel: sudut lebih membulat, bayangan lembut */
+  .feat{border-radius:26px}
+  .feat .ic{border-radius:15px}
+  .step,.order-steps li{border-radius:26px}
+  .form-card{border-radius:28px}
+  .screen-panel{border-radius:32px}
+  .update-band,.download-card{border-radius:28px}
+  .faq details{border-radius:20px}
+  .dur{border-radius:16px}
+  .field input,.field select,.field textarea{border-radius:14px}
+  .serial-demo{border-radius:16px;background:#1D1D1F}
+  :root[data-theme="dark"] .serial-demo{background:#2C2C2E}
+  .tab[aria-selected="true"]{background:#1D1D1F;border-color:#1D1D1F;color:#fff}
+  :root[data-theme="dark"] .tab[aria-selected="true"]{background:#F5F5F7;border-color:#F5F5F7}
+  .float-chip{background:color-mix(in srgb, var(--surface) 74%, transparent);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-radius:20px}
+  .strip{background:color-mix(in srgb, var(--surface) 65%, transparent)}
+  .price-band{background:linear-gradient(160deg,#2C2C2E,#000 62%);border-radius:34px;box-shadow:var(--shadow-lg)}
+  .price-band .kicker{color:#30D158}
+  .calc{border-radius:24px}
+  .final{background:linear-gradient(160deg,#2C2C2E,#000 65%);border-radius:34px;box-shadow:var(--shadow-lg)}
+  .final p{color:rgba(255,255,255,.78)}
+  .final .btn{background:#fff;color:#0A7D33}
+  .final .btn:hover{background:#E2F6E8}
+  .toast{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb, var(--ink) 92%, transparent)}
+  @media (prefers-reduced-motion: reduce){
+    .phone{animation:none}
+    .pill .dot{animation:none}
+  }
+</style>
+<style id="parallax">
+  /* ===== Parallax scrolling: lapisan bergerak beda kecepatan, kesan mewah & dalam ===== */
+  html,body{overflow-x:clip}
+  .scroll-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:90;pointer-events:none}
+  .scroll-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#C9A24B);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 1px 10px rgba(25,178,75,.55)}
+  [data-px]{will-change:transform;transition:transform .5s cubic-bezier(.22,.68,.32,1)}
+  /* Lapisan cahaya latar hero */
+  .hero{position:relative}
+  .hero .wrap{position:relative;z-index:1}
+  .px-orb{position:absolute;border-radius:50%;filter:blur(72px);pointer-events:none;z-index:0}
+  .orb-a{width:640px;height:640px;top:-190px;right:-140px;background:radial-gradient(circle,rgba(25,178,75,.50),rgba(25,178,75,0) 68%)}
+  .orb-b{width:520px;height:520px;bottom:-210px;left:-160px;background:radial-gradient(circle,rgba(201,162,75,.46),rgba(201,162,75,0) 68%)}
+  .orb-c{width:380px;height:380px;top:36%;left:33%;background:radial-gradient(circle,rgba(25,178,75,.32),rgba(25,178,75,0) 70%)}
+  :root[data-theme="dark"] .orb-a{background:radial-gradient(circle,rgba(48,209,88,.30),rgba(48,209,88,0) 68%)}
+  :root[data-theme="dark"] .orb-b{background:radial-gradient(circle,rgba(227,185,92,.24),rgba(227,185,92,0) 68%)}
+  :root[data-theme="dark"] .orb-c{background:radial-gradient(circle,rgba(48,209,88,.20),rgba(48,209,88,0) 70%)}
+  /* Cahaya lembut di panel gelap (harga & CTA akhir) */
+  .px-glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none;z-index:0}
+  .price-band .glow-a{width:540px;height:540px;top:-230px;right:-120px;background:radial-gradient(circle,rgba(74,222,128,.52),rgba(74,222,128,0) 68%)}
+  .price-band .glow-b{width:400px;height:400px;bottom:-210px;left:-100px;background:radial-gradient(circle,rgba(201,162,75,.42),rgba(201,162,75,0) 68%)}
+  .price-band .price-grid{position:relative;z-index:1}
+  .final{position:relative;overflow:hidden}
+  .final>*{position:relative;z-index:1}
+  .final .glow-c{width:500px;height:500px;bottom:-250px;left:-100px;background:radial-gradient(circle,rgba(255,255,255,.42),rgba(255,255,255,0) 68%);z-index:0}
+  .final .glow-d{width:360px;height:360px;top:-190px;right:-80px;background:radial-gradient(circle,rgba(74,222,128,.50),rgba(74,222,128,0) 68%);z-index:0}
+  /* Orb dekoratif di bagian Tampilan */
+  #tampilan{position:relative;overflow:clip}
+  #tampilan .wrap{position:relative;z-index:1}
+  .orb-d{width:560px;height:560px;top:4%;right:-200px;background:radial-gradient(circle,rgba(25,178,75,.34),rgba(25,178,75,0) 68%)}
+  :root[data-theme="dark"] .orb-d{background:radial-gradient(circle,rgba(48,209,88,.22),rgba(48,209,88,0) 68%)}
+  /* Reveal halus saat elemen masuk layar (kelas ditambahkan via JS; tanpa JS konten tetap tampil) */
+  .rv{opacity:0;transform:translateY(46px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:translateY(0)}
+  /* Orb tambahan di semua bagian + cincin dekoratif hero yang berputar mengikuti scroll */
+  #fitur,#beli,#aktivasi,#faq{position:relative;overflow:clip}
+  #fitur .wrap,#beli .wrap,#aktivasi .wrap,#faq .wrap{position:relative;z-index:1}
+  .px-ring{position:absolute;width:620px;height:620px;top:-60px;right:-150px;border-radius:50%;border:2px dashed rgba(14,159,66,.30);pointer-events:none;z-index:0}
+  :root[data-theme="dark"] .px-ring{border-color:rgba(48,209,88,.32)}
+  .orb-e{width:520px;height:520px;top:-140px;right:-180px;background:radial-gradient(circle,rgba(25,178,75,.32),rgba(25,178,75,0) 68%)}
+  .orb-f{width:480px;height:480px;top:6%;left:-190px;background:radial-gradient(circle,rgba(201,162,75,.36),rgba(201,162,75,0) 68%)}
+  .orb-g{width:460px;height:460px;bottom:-160px;right:-160px;background:radial-gradient(circle,rgba(25,178,75,.30),rgba(25,178,75,0) 68%)}
+  .orb-h{width:440px;height:440px;top:-40px;left:-170px;background:radial-gradient(circle,rgba(25,178,75,.26),rgba(25,178,75,0) 68%)}
+  :root[data-theme="dark"] .orb-e{background:radial-gradient(circle,rgba(48,209,88,.20),rgba(48,209,88,0) 68%)}
+  :root[data-theme="dark"] .orb-f{background:radial-gradient(circle,rgba(227,185,92,.22),rgba(227,185,92,0) 68%)}
+  :root[data-theme="dark"] .orb-g{background:radial-gradient(circle,rgba(48,209,88,.18),rgba(48,209,88,0) 68%)}
+  :root[data-theme="dark"] .orb-h{background:radial-gradient(circle,rgba(48,209,88,.16),rgba(48,209,88,0) 68%)}
+  @media (prefers-reduced-motion: reduce){
+    [data-px]{transform:none!important;transition:none!important}
+    .rv{opacity:1!important;transform:none!important;transition:none!important}
+    .scroll-progress{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#atas" aria-label="R-kasir">
+      <span class="logo-mark">R</span>
+      <span>R-kasir<small>Kasir Warung &amp; UMKM</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#tampilan">Tampilan</a>
+      <a href="#harga">Harga</a>
+      <a href="#download">Download</a>
+      <a href="#beli">Beli Serial</a>
+      <a href="#aktivasi">Aktivasi</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Ganti ke tema gelap" title="Tema terang / gelap">
+        <svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a class="btn btn-brand btn-sm" href="#beli">Beli Serial — Rp10rb/bln</a>
+    </div>
+  </div>
+</header>
+
+<main id="atas">
+  <!-- HERO -->
+  <div class="hero">
+    <span class="px-orb orb-a" data-px="0.30" data-mx="26" aria-hidden="true"></span>
+    <span class="px-orb orb-b" data-px="-0.24" data-mx="-20" aria-hidden="true"></span>
+    <span class="px-orb orb-c" data-px="0.16" data-mx="12" aria-hidden="true"></span>
+    <span class="px-ring" data-px="0.07" data-spin="0.06" data-mx="18" aria-hidden="true"></span>
+    <div class="wrap hero-grid">
+      <div data-px="-0.07" data-mx="-6">
+        <h1>Kasir rapi untuk <span class="hl">warung &amp; UMKM</span>, langsung dari HP Android.</h1>
+        <p class="lead">R-kasir mencatat penjualan, stok, kasbon pelanggan, dan pengeluaran toko dalam satu aplikasi — plus laporan harian dan cadangan cloud, jadi data toko tidak hilang saat HP berganti.</p>
+        <div class="hero-cta">
+          <a class="btn btn-brand" data-app-download href="https://github.com/ryanototat/r-kasir-server/releases/download/1.5/app-release.apk" download>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Unduh APK <span data-app-version>v1.5</span>
+          </a>
+          <a class="btn btn-ghost" href="#beli">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            Beli Serial via Email
+          </a>
+          <a class="btn btn-ghost" href="#fitur">Lihat Fitur
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Rp10.000/bulan, semua fitur</span>
+          <span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Android 7.0 ke atas</span>
+          <span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Update otomatis dari aplikasi</span>
+        </div>
+      </div>
+
+      <div class="phone-zone" data-px="0.12" data-px-max="120" data-tilt data-mx="8" aria-hidden="true">
+        <div class="float-chip chip-1" data-px="0.26" data-mx="14">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#19B24B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+          <span>Omzet hari ini<small>Naik, tercatat otomatis</small></span>
+        </div>
+        <div class="phone">
+          <span class="phone-btn pb-action" aria-hidden="true"></span>
+          <span class="phone-btn pb-volup" aria-hidden="true"></span>
+          <span class="phone-btn pb-voldown" aria-hidden="true"></span>
+          <span class="phone-btn pb-power" aria-hidden="true"></span>
+          <div class="phone-screen">
+            <div class="app-screen">
+              <div class="app-status"><span>21:41</span><span class="app-status-ic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="10" r="1.15" fill="currentColor" stroke="none"/></svg><svg width="25" height="12" viewBox="0 0 27 12" fill="none" aria-hidden="true"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="currentColor" opacity=".45" stroke-width="1.1"/><rect x="2.2" y="2.2" width="15" height="7.6" rx="1.8" fill="currentColor"/><path d="M24.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".6"/></svg></span></div>
+              <div class="app-top">
+                <span class="app-store-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span>
+                <div><b>Toko Retail</b><span class="sub">Selasa, 24 Nov 2026 · 21:41</span></div>
+                <span class="app-pill">Pemilik</span>
+                <span class="app-bell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i>1</i></span>
+              </div>
+              <div class="app-omzet">
+                <div class="lab"><span>Omzet Hari Ini</span><span class="chip">18 Transaksi</span></div>
+                <div class="amt">Rp 486.000</div>
+                <div class="bar"><i></i></div>
+                <div class="row"><span>Est. untung kotor: Rp 185.000</span><span class="go">Buka Kasir →</span></div>
+              </div>
+              <div class="app-chips">
+                <span class="app-chip on"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Kasir</span>
+                <span class="app-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Kasbon (2)</span>
+                <span class="app-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Pengeluaran</span>
+              </div>
+              <div class="app-cards">
+                <div class="app-mini">
+                  <div class="lab"><span class="ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Kasbon Beredar</div>
+                  <div class="val">Rp 75.000</div>
+                  <div class="sub">2 pelanggan</div>
+                </div>
+                <div class="app-mini">
+                  <div class="lab"><span class="ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>Stok Menipis</div>
+                  <div class="val">1 Item</div>
+                  <div class="sub red">Perlu kulakan</div>
+                </div>
+              </div>
+              <div class="app-sec">
+                <h5>Statistik 7 Hari <span class="lg"><span><b style="color:#0A365D">●</b> Omzet</span><span><b style="color:#C08A2D">●</b> Untung</span><span><b style="color:#D94848">●</b> Biaya</span></span></h5>
+                <svg viewBox="0 0 260 92" width="100%" height="82" aria-hidden="true">
+                  <line x1="6" y1="18" x2="254" y2="18" stroke="#EFE9D6" stroke-width="1"/>
+                  <line x1="6" y1="42" x2="254" y2="42" stroke="#EFE9D6" stroke-width="1"/>
+                  <line x1="6" y1="66" x2="254" y2="66" stroke="#EFE9D6" stroke-width="1"/>
+                  <polygon points="6,72 48,72 90,72 132,72 174,72 216,14 254,72" fill="#155A96" opacity="0.10"/>
+                  <polyline points="6,72 48,72 90,72 132,72 174,72 216,14 254,72" fill="none" stroke="#155A96" stroke-width="2"/>
+                  <polyline points="6,72 48,72 90,72 132,72 174,72 216,48 254,72" fill="none" stroke="#C08A2D" stroke-width="1.8"/>
+                  <polyline points="6,72 254,72" fill="none" stroke="#D94848" stroke-width="1.6"/>
+                  <circle cx="216" cy="14" r="3" fill="#155A96"/>
+                  <circle cx="174" cy="72" r="2.6" fill="#155A96"/>
+                  <circle cx="254" cy="72" r="2.6" fill="#155A96"/>
+                </svg>
+                <div style="display:flex;justify-content:space-between;font-size:9.5px;color:#6B7F72;padding:0 1px"><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span><span>Sen</span><span>Sel</span></div>
+              </div>
+              <div class="app-nav">
+                <div class="on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Beranda</div>
+                <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Kasir</div>
+                <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Produk</div>
+                <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>Laporan</div>
+                <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Pengaturan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip chip-2" data-px="-0.34" data-mx="-16">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A97A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19Z"/><path d="M12 12v9"/><path d="m8 17 4-4 4 4"/></svg>
+          <span>Cadangan cloud<small>Data aman di akun Google</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="wrap strip-in">
+      <div class="stat"><b>Rp10.000</b><span>per bulan — tanpa biaya lain</span></div>
+      <div class="stat"><b>5 menu utama</b><span>Beranda, Kasir, Produk, Laporan, Pengaturan</span></div>
+      <div class="stat"><b>Android 7.0+</b><span>Ringan, jalan di HP kelas warung</span></div>
+    </div>
+  </div>
+
+  <!-- FITUR -->
+  <section id="fitur">
+    <span class="px-orb orb-e" data-px="0.20" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Fitur</p>
+        <h2>Semua pencatatan toko, satu aplikasi</h2>
+        <p>R-kasir dibuat khusus untuk ritme warung dan UMKM Indonesia: jualan cepat di kasir, kasbon yang tidak tercecer, dan laporan yang bisa dicek kapan saja.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat wide">
+          <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+          <h3>Kasir (POS) Cepat</h3>
+          <p>Catat penjualan dalam hitungan detik: pilih produk, tentukan jumlah, selesaikan pembayaran. Aplikasi dibuka langsung di tab Kasir supaya antrian pelanggan tidak menunggu.</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
+          <h3>Beranda — Ringkasan Toko</h3>
+          <p>Omzet hari ini, estimasi untung, kasbon beredar, dan peringatan stok menipis terlihat sekilas begitu aplikasi dibuka — lengkap dengan statistik 7 hari dan skor Kesehatan Warung.</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+          <h3>Produk &amp; Stok</h3>
+          <p>Kelola daftar produk dan stok barang toko. Stok berkurang mengikuti penjualan di kasir, jadi sisa barang selalu bisa dicek.</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></div>
+          <h3>Kasbon Pelanggan</h3>
+          <p>Utang pelanggan tercatat per nama, lengkap dengan riwayatnya. Tidak ada lagi kasbon yang lupa ditagih karena hanya ditulis di buku.</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
+          <h3>Pengeluaran Toko</h3>
+          <p>Belanja stok, bayar listrik, dan biaya operasional lain dicatat terpisah dari penjualan — keuntungan bersih jadi kelihatan.</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+          <h3>Laporan Penjualan</h3>
+          <p>Rekap penjualan dan transaksi toko untuk melihat performa harian — bahan evaluasi tanpa hitung manual di akhir hari.</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19Z"/><path d="M12 12v9"/><path d="m8 17 4-4 4 4"/></svg></div>
+          <h3>Cadangan Cloud</h3>
+          <p>Data toko dicadangkan ke cloud dan terikat ke akun Google kamu. Ganti HP bukan berarti mulai dari nol.</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3>Login Google + PIN Lock</h3>
+          <p>Masuk aman dengan akun Google, lalu kunci aplikasi dengan PIN. HP dipinjam orang lain, data kasir tetap tidak bisa dibuka.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAMPILAN -->
+  <section id="tampilan" style="padding-top:8px">
+    <span class="px-orb orb-d" data-px="0.22" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Tampilan Aplikasi</p>
+        <h2>Lima menu, tanpa ribet</h2>
+        <p>Setiap menu punya satu tugas yang jelas. Pilih menu di bawah untuk melihat isinya.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menu aplikasi">
+        <button class="tab" role="tab" aria-selected="true" data-screen="beranda">Beranda</button>
+        <button class="tab" role="tab" aria-selected="false" data-screen="kasir">Kasir</button>
+        <button class="tab" role="tab" aria-selected="false" data-screen="produk">Produk</button>
+        <button class="tab" role="tab" aria-selected="false" data-screen="laporan">Laporan</button>
+        <button class="tab" role="tab" aria-selected="false" data-screen="pengaturan">Pengaturan</button>
+      </div>
+      <div class="screen-panel">
+        <div>
+          <h3 id="scr-title">Beranda — pantau toko sekilas</h3>
+          <p id="scr-desc">Begitu masuk, kamu langsung melihat kondisi toko hari ini tanpa membuka menu lain.</p>
+          <ul id="scr-points"></ul>
+        </div>
+        <div class="mock" id="scr-mock" aria-live="polite" data-px="0.05" data-px-max="30"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARGA -->
+  <section id="harga" style="padding-top:8px">
+    <div class="wrap">
+      <div class="price-band">
+        <span class="px-glow glow-a" data-px="0.24" aria-hidden="true"></span>
+        <span class="px-glow glow-b" data-px="-0.20" aria-hidden="true"></span>
+        <div class="price-grid">
+          <div data-px="-0.04" data-px-max="34">
+            <p class="kicker">Harga Paket</p>
+            <h2>Satu harga, semua fitur terbuka</h2>
+            <div class="price-big"><span class="rp">Rp</span><span class="amt">10.000</span><span class="per">/ bulan</span></div>
+            <p>Tidak ada paket bertingkat yang mengunci fitur. Bayar per bulan, serial dikirim ke email kamu, dan aplikasi langsung aktif penuh — termasuk update versi berikutnya selama masa aktif.</p>
+            <ul class="incl">
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Kasir, produk &amp; stok, kasbon, pengeluaran, laporan</li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Cadangan cloud terikat akun Google kamu</li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> PIN Lock + login Google</li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Update otomatis — pop-up muncul di aplikasi saat versi baru rilis</li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Bantuan aktivasi lewat email</li>
+            </ul>
+          </div>
+          <div class="calc" data-px="0.05" data-px-max="42">
+            <h3>Hitung total langganan</h3>
+            <p>Pilih durasi — totalnya langsung terlihat. Makin lama, makin jarang urus perpanjangan.</p>
+            <div class="dur-grid" role="group" aria-label="Pilih durasi langganan">
+              <button type="button" class="dur" data-months="1" aria-pressed="true">1 bulan<small>Rp10.000</small></button>
+              <button type="button" class="dur" data-months="3" aria-pressed="false">3 bulan<small>Rp30.000</small></button>
+              <button type="button" class="dur" data-months="6" aria-pressed="false">6 bulan<small>Rp60.000</small></button>
+              <button type="button" class="dur" data-months="12" aria-pressed="false">12 bulan<small>Rp120.000</small></button>
+            </div>
+            <div class="calc-total"><span id="calc-label">Total untuk 1 bulan</span><b id="calc-total">Rp10.000</b></div>
+            <a class="btn btn-brand" href="#beli" id="calc-cta">Pesan Durasi Ini via Email</a>
+            <p class="calc-note">Pembayaran &amp; pengiriman serial diatur lewat balasan email — tidak ada pembayaran otomatis di halaman ini.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BELI SERIAL -->
+  <section id="beli" style="padding-top:8px">
+    <span class="px-orb orb-f" data-px="-0.18" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Beli Serial</p>
+        <h2>Pesan serial lewat email, 3 langkah</h2>
+        <p>Penjualan serial R-kasir ditangani langsung lewat email supaya tercatat rapi. Isi formulir di samping — email pesananmu tersusun otomatis, tinggal kirim.</p>
+      </div>
+      <div class="order-grid">
+        <ol class="order-steps">
+          <li><span class="n">1</span><div><b>Isi formulir pesanan</b><p>Nama, nama toko, dan durasi langganan. Klik tombol kirim — aplikasi email kamu terbuka dengan isi yang sudah tersusun.</p></div></li>
+          <li><span class="n">2</span><div><b>Terima instruksi pembayaran</b><p>Balasan email berisi cara pembayaran sebesar total durasi yang kamu pilih (Rp10.000 × jumlah bulan).</p></div></li>
+          <li><span class="n">3</span><div><b>Serial dikirim ke email kamu</b><p>Setelah pembayaran terkonfirmasi, kode serial berformat <span class="mono">RKSR-XXXX-XXXX-XXXX</span> dikirim ke email yang sama. Simpan email itu sebagai bukti pembelian.</p></div></li>
+        </ol>
+
+        <form class="form-card" id="order-form">
+          <h3>Formulir Pesan Serial</h3>
+          <p>Tujuan email: <a href="mailto:ryanadiwinoto@gmail.com" style="font-weight:700;color:var(--brand)">ryanadiwinoto@gmail.com</a></p>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-nama">Nama kamu</label>
+              <input id="f-nama" name="nama" type="text" placeholder="cth. Ryan" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="f-toko">Nama toko / warung</label>
+              <input id="f-toko" name="toko" type="text" placeholder="cth. Warung Berkah" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-email">Email aktif kamu</label>
+              <input id="f-email" name="email" type="email" placeholder="email untuk menerima serial" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="f-durasi">Durasi langganan</label>
+              <select id="f-durasi" name="durasi">
+                <option value="1">1 bulan — Rp10.000</option>
+                <option value="3">3 bulan — Rp30.000</option>
+                <option value="6">6 bulan — Rp60.000</option>
+                <option value="12">12 bulan — Rp120.000</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-catatan">Catatan (opsional)</label>
+            <textarea id="f-catatan" name="catatan" placeholder="cth. Email ini juga yang dipakai login Google di aplikasi"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-brand">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              Kirim Pesanan via Email
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-copy">Salin Alamat Email</button>
+          </div>
+          <div class="mail-preview" id="mail-preview" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- AKTIVASI -->
+  <section id="aktivasi" style="padding-top:8px">
+    <span class="px-orb orb-g" data-px="0.20" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Aktivasi</p>
+        <h2>Sudah dapat serial? Aktifkan begini</h2>
+        <p>Aktivasi dilakukan di dalam aplikasi R-kasir. Urutannya wajib: login Google dulu, baru masukkan serial.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Pasang &amp; buka R-kasir</h3>
+          <p>Pasang APK R-kasir di HP Android kamu (Android 7.0 ke atas), lalu selesaikan onboarding singkat saat pertama dibuka.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Login dengan Google</h3>
+          <p>Masuk memakai akun Google. Lisensi dan cadangan cloud kamu terikat ke akun ini — pakai email yang sama dengan email pembelian serial.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Masukkan serial</h3>
+          <p>Ketik kode serial dari email persis seperti tertulis, lalu aktifkan. Status lisensi berubah menjadi aktif dan semua fitur terbuka.</p>
+          <div class="serial-demo">RKSR-XXXX-XXXX-XXXX</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <span class="px-orb orb-h" data-px="-0.16" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="kicker">FAQ</p>
+        <h2>Sering ditanyakan</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Berapa harga R-kasir? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>Rp10.000 per bulan, semua fitur terbuka. Kamu bisa pesan 1, 3, 6, atau 12 bulan sekaligus — totalnya tinggal dikalikan (3 bulan = Rp30.000, 12 bulan = Rp120.000).</p></div>
+        </details>
+        <details>
+          <summary>Bagaimana cara membeli serialnya? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>Semua pembelian lewat email ke <b>ryanadiwinoto@gmail.com</b>. Isi formulir di bagian <a href="#beli" style="color:var(--brand);font-weight:700">Beli Serial</a>, kirim emailnya, lalu ikuti instruksi pembayaran di balasan email. Serial berformat RKSR-XXXX-XXXX-XXXX dikirim ke email kamu setelah pembayaran terkonfirmasi.</p></div>
+        </details>
+        <details>
+          <summary>HP apa saja yang bisa memasang R-kasir? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>HP Android versi 7.0 (Nougat) ke atas. R-kasir adalah aplikasi Android native yang ringan, jadi HP kelas warung pun cukup.</p></div>
+        </details>
+        <details>
+          <summary>Kenapa harus login Google dulu sebelum aktivasi? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>Karena serial diklaim dan diikat ke akun Google kamu — satu serial untuk satu akun. Urutan aktivasinya: login Google → masukkan serial → lisensi aktif. Pakai email yang sama dengan email saat membeli serial supaya tidak bingung saat dibantu.</p></div>
+        </details>
+        <details>
+          <summary>Bagaimana cara update ke versi terbaru? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>Otomatis. Aplikasi memeriksa rilis terbaru di GitHub Releases dan menampilkan pop-up saat ada versi baru. Kalau pop-up belum muncul, cek manual lewat Pengaturan → Bantuan &amp; Pengembang → Periksa Update. Versi yang beredar saat ini adalah <span data-app-version>v1.5</span>.</p></div>
+        </details>
+        <details>
+          <summary>Data toko saya aman kalau HP rusak atau ganti? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>R-kasir punya fitur cadangan cloud yang terikat ke akun Google kamu, dan aplikasi dilindungi PIN Lock. Selama kamu login dengan akun Google yang sama di HP baru, data dan lisensimu dikenali kembali.</p></div>
+        </details>
+        <details>
+          <summary>Serial saya tidak bisa diaktifkan, harus bagaimana? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>Cek dulu tiga hal: (1) kamu sudah login Google di aplikasi, (2) kode diketik persis seperti di email — formatnya RKSR-XXXX-XXXX-XXXX, (3) koneksi internet menyala saat aktivasi. Masih gagal? Balas email pengiriman serial kamu dan ceritakan pesan error yang muncul persis seperti di layar.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <span class="px-glow glow-c" data-px="0.22" aria-hidden="true"></span>
+        <span class="px-glow glow-d" data-px="-0.26" aria-hidden="true"></span>
+        <h2>Mulai rapikan kasir toko kamu bulan ini</h2>
+        <p>Rp10.000/bulan untuk kasir, stok, kasbon, dan laporan yang tercatat rapi. Pesan serialnya lewat email sekarang.</p>
+        <a class="btn" href="#beli">Pesan Serial via Email
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><b style="color:var(--ink)">R-kasir</b> — Aplikasi kasir untuk warung &amp; UMKM Indonesia · Android · <span data-app-version>v1.5</span></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var HARGA = 10000;
+  var EMAIL_TUJUAN = "ryanadiwinoto@gmail.com";
+
+  /* ---------- Tema terang / gelap (default: terang, tersimpan di localStorage) ---------- */
+  var THEME_KEY = "rkasir-theme";
+  var themeToggle = document.getElementById("theme-toggle");
+  function syncThemeToggle(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeToggle.setAttribute("aria-label", dark ? "Ganti ke tema terang" : "Ganti ke tema gelap");
+  }
+  function setTheme(t){
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem(THEME_KEY, t); } catch(e){}
+    syncThemeToggle();
+  }
+  syncThemeToggle();
+  themeToggle.addEventListener("click", function(){
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  function rp(n){ return "Rp" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+  /* ---------- Screen tabs ---------- */
+  function appNav(on){
+    var items = [
+      ["beranda","Beranda",'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>'],
+      ["kasir","Kasir",'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/>'],
+      ["produk","Produk",'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>'],
+      ["laporan","Laporan",'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>'],
+      ["pengaturan","Pengaturan",'<circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/>']
+    ];
+    return '<div class="app-nav">' + items.map(function(it){
+      return '<div class="' + (it[0] === on ? "on" : "") + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + it[2] + '</svg>' + it[1] + '</div>';
+    }).join("") + '</div>';
+  }
+  var screens = {
+    beranda: {
+      title: "Beranda — pantau toko sekilas",
+      desc: "Layar pertama yang menyambut pemilik toko: omzet hari ini, hal yang perlu perhatian, dan grafik penjualan minggu ini — kini tampil ala iPhone terbaru: bersih, membulat, dan enak dilihat.",
+      points: ["Kartu Omzet Hari Ini dengan estimasi untung kotor dan tombol Buka Kasir","Peringatan otomatis: kasbon beredar dan stok menipis yang perlu kulakan","Statistik 7 hari (omzet, untung, biaya) plus skor Kesehatan Warung"],
+      mock:
+        '<div class="app-screen">' +
+        '<div class="app-top"><span class="app-store-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span><div><b>Toko Retail</b><span class="sub">Selasa, 24 Nov 2026 · 21:41</span></div><span class="app-pill">Pemilik</span><span class="app-bell"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i>1</i></span></div>' +
+        '<div class="app-omzet"><div class="lab"><span>Omzet Hari Ini</span><span class="chip">18 Transaksi</span></div><div class="amt">Rp 486.000</div><div class="bar"><i></i></div><div class="row"><span>Est. untung kotor: Rp 185.000</span><span class="go">Buka Kasir →</span></div></div>' +
+        '<div class="app-chips"><span class="app-chip on">Kasir</span><span class="app-chip">Kasbon (2)</span><span class="app-chip">Pengeluaran</span><span class="app-chip">Tutup Kasir</span></div>' +
+        '<div class="app-cards"><div class="app-mini"><div class="lab">Kasbon Beredar</div><div class="val">Rp 75.000</div><div class="sub">2 pelanggan</div></div><div class="app-mini"><div class="lab">Stok Menipis</div><div class="val">1 Item</div><div class="sub red">Perlu kulakan</div></div></div>' +
+        '<div class="app-sec"><h5>Estimasi Untung Bersih Hari Ini</h5><div style="font-size:17px;font-weight:800">Rp 160.000</div><div style="font-size:10.5px;color:#2F80ED;font-weight:600">Laba kotor Rp 185.000 · Pengeluaran Rp 25.000</div></div>' +
+        '<div class="app-sec"><h5>Statistik 7 Hari <span class="lg"><span><b style="color:#0A365D">●</b> Omzet</span><span><b style="color:#C08A2D">●</b> Untung</span><span><b style="color:#D94848">●</b> Biaya</span></span></h5><svg viewBox="0 0 260 92" width="100%" height="76" aria-hidden="true"><line x1="6" y1="18" x2="254" y2="18" stroke="#EFE9D6"/><line x1="6" y1="42" x2="254" y2="42" stroke="#EFE9D6"/><line x1="6" y1="66" x2="254" y2="66" stroke="#EFE9D6"/><polygon points="6,72 48,72 90,72 132,72 174,72 216,14 254,72" fill="#155A96" opacity="0.10"/><polyline points="6,72 48,72 90,72 132,72 174,72 216,14 254,72" fill="none" stroke="#155A96" stroke-width="2"/><polyline points="6,72 48,72 90,72 132,72 174,72 216,48 254,72" fill="none" stroke="#C08A2D" stroke-width="1.8"/><polyline points="6,72 254,72" fill="none" stroke="#D94848" stroke-width="1.6"/><circle cx="216" cy="14" r="3" fill="#155A96"/></svg><div style="display:flex;justify-content:space-between;font-size:9.5px;color:#71808F"><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span><span>Sen</span><span>Sel</span></div></div>' +
+        appNav("beranda") +
+        '</div>'
+    },
+    kasir: {
+      title: "Kasir — jualan cepat, stok ikut berkurang",
+      desc: "Header biru navy dengan tombol Jual Cepat dan keranjang. Produk tampil dengan foto, stok, dan harga — ketuk tombol + untuk memasukkan ke penjualan.",
+      points: ["Cari produk atau pindai barcode dari kolom pencarian","Filter kategori: Semua, Favorit, Nasi & Lauk, Minuman, Tambahan","Stok menipis ditandai merah supaya tidak kehabisan saat melayani"],
+      mock:
+        '<div class="app-screen">' +
+        '<div class="app-head-navy"><div class="ttl"><div><b>Kasir</b><span class="sub">Toko Retail</span></div><div class="acts"><span class="app-jc"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Jual Cepat</span><span class="app-cart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span></div></div><div class="app-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Cari produk atau barcode…</div></div>' +
+        '<div class="app-chips"><span class="app-chip on">Semua</span><span class="app-chip">Favorit</span><span class="app-chip">Nasi &amp; Lauk</span><span class="app-chip">Minuman</span><span class="app-chip">Tambahan</span></div>' +
+        '<div class="app-prod"><div class="info"><b>Es Teh Manis <span class="star">★</span></b><div class="meta">Stok: 60 gelas</div><div class="price">Rp 4.000</div></div><span class="ph" style="background:linear-gradient(150deg,#C97B3D,#8A4B1D)">ET</span><span class="app-plus">+</span></div>' +
+        '<div class="app-prod"><div class="info"><b>Nasi Ayam Goreng Lalapan <span class="star">★</span></b><div class="meta">Stok: 24 porsi</div><div class="price">Rp 18.000</div></div><span class="ph" style="background:linear-gradient(150deg,#7A9A4D,#47632A)">NA</span><span class="app-plus">+</span></div>' +
+        '<div class="app-prod"><div class="info"><b>Nasi Telur Dadar Crispy <span class="star">★</span></b><div class="meta">Stok: 29 porsi</div><div class="price">Rp 12.000</div></div><span class="ph" style="background:linear-gradient(150deg,#D9A441,#9C6B1E)">NT</span><span class="app-plus">+</span></div>' +
+        '<div class="app-prod"><div class="info"><b>Soto Ayam Lamongan <span class="star">★</span></b><div class="meta">Stok: 18 porsi</div><div class="price">Rp 16.000</div></div><span class="ph" style="background:linear-gradient(150deg,#D9C04A,#A3831F)">SA</span><span class="app-plus">+</span></div>' +
+        '<div class="app-prod"><div class="info"><b>Tahu / Tempe Goreng <span class="star">★</span></b><div class="meta red">Stok: 3 pcs — menipis</div><div class="price">Rp 2.000</div></div><span class="ph" style="background:linear-gradient(150deg,#B98A56,#7D5A30)">TT</span><span class="app-plus">+</span></div>' +
+        '<div class="app-prod"><div class="info"><b>Es Jeruk Peras</b><div class="meta">Stok: 25 gelas</div><div class="price">Rp 6.000</div></div><span class="ph" style="background:linear-gradient(150deg,#E79A2E,#B96A0D)">EJ</span><span class="app-plus">+</span></div>' +
+        appNav("kasir") +
+        '</div>'
+    },
+    produk: {
+      title: "Produk & Stok — modal dan harga jual selalu jelas",
+      desc: "Setiap produk tampil lengkap: kategori, harga modal, harga jual, dan sisa stok. Ada tombol cepat Masuk, Opname, dan Ubah di setiap kartu produk.",
+      points: ["Filter cepat: Semua, Stok Menipis, Favorit, Nonaktif, plus kategori sendiri","Stok masuk dan opname tanpa membuka menu lain","Harga modal vs harga jual berdampingan — margin langsung kelihatan"],
+      mock:
+        '<div class="app-screen">' +
+        '<div class="app-title"><b>Produk &amp; Stok</b><span class="sub">9 produk aktif · 1 stok menipis</span></div>' +
+        '<div class="app-search light"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Cari produk atau kode barcode…</div>' +
+        '<div class="app-chips"><span class="app-chip on" style="background:#F3E3BC;border-color:#EBD9A8;color:#7A5514">Semua (9)</span><span class="app-chip">Stok Menipis (1)</span><span class="app-chip">Favorit</span><span class="app-chip">Nonaktif</span></div>' +
+        '<div class="app-prod" style="display:block"><div style="display:flex;gap:10px;align-items:center"><span class="ph" style="background:linear-gradient(150deg,#C97B3D,#8A4B1D)">ET</span><div class="info"><b>Es Teh Manis <span class="star">★</span></b><div class="cat">Minuman · Modal Rp 1.500 · Jual Rp 4.000</div></div><span class="app-stockpill">60 gelas</span></div><div class="app-actions"><span>+ Masuk</span><span>Opname</span><span>Ubah</span></div></div>' +
+        '<div class="app-prod" style="display:block"><div style="display:flex;gap:10px;align-items:center"><span class="ph" style="background:linear-gradient(150deg,#7A9A4D,#47632A)">NA</span><div class="info"><b>Nasi Ayam Goreng Lalapan <span class="star">★</span></b><div class="cat">Nasi &amp; Lauk · Modal Rp 11.000 · Jual Rp 18.000</div></div><span class="app-stockpill">24 porsi</span></div><div class="app-actions"><span>+ Masuk</span><span>Opname</span><span>Ubah</span></div></div>' +
+        '<div class="app-prod" style="display:block"><div style="display:flex;gap:10px;align-items:center"><span class="ph" style="background:linear-gradient(150deg,#D9C04A,#A3831F)">SA</span><div class="info"><b>Soto Ayam Lamongan <span class="star">★</span></b><div class="cat">Nasi &amp; Lauk · Modal Rp 9.000 · Jual Rp 16.000</div></div><span class="app-stockpill">18 porsi</span></div><div class="app-actions"><span>+ Masuk</span><span>Opname</span><span>Ubah</span></div></div>' +
+        '<div class="app-prod" style="display:block"><div style="display:flex;gap:10px;align-items:center"><span class="ph" style="background:linear-gradient(150deg,#B98A56,#7D5A30)">TT</span><div class="info"><b>Tahu / Tempe Goreng <span class="star">★</span></b><div class="cat">Tambahan · Modal Rp 1.000 · Jual Rp 2.000</div></div><span class="app-stockpill red">3 pcs</span></div><div class="app-actions"><span>+ Masuk</span><span>Opname</span><span>Ubah</span></div></div>' +
+        appNav("produk") +
+        '</div>'
+    },
+    laporan: {
+      title: "Laporan & Pembukuan — laba rugi tanpa hitung manual",
+      desc: "Tab Ringkasan menampilkan laporan laba rugi sederhana dan rekap metode pembayaran. Ada juga tab Riwayat, Kasbon, Pengeluaran, dan Tutup Kasir.",
+      points: ["Untung bersih = laba kotor dikurangi pengeluaran, dihitung otomatis","Rekap pembayaran per metode: Tunai, QRIS, Transfer, E-Wallet, Kasbon","Ekspor CSV atau bagikan ringkasan langsung ke WhatsApp"],
+      mock:
+        '<div class="app-screen">' +
+        '<div class="app-title"><b>Laporan &amp; Pembukuan</b></div>' +
+        '<div class="app-chips"><span class="app-chip on">Ringkasan</span><span class="app-chip">Riwayat</span><span class="app-chip">Kasbon</span><span class="app-chip">Pengeluaran</span><span class="app-chip">Tutup Kasir</span></div>' +
+        '<div class="app-chips"><span class="app-chip on" style="background:#F3E3BC;border-color:#EBD9A8;color:#7A5514">Hari Ini</span><span class="app-chip">7 Hari</span><span class="app-chip">30 Hari</span><span class="app-chip">Semua</span></div>' +
+        '<div class="app-sec"><h5>Laporan Laba Rugi Sederhana</h5>' +
+        '<div class="app-lr"><span>Jumlah Transaksi</span><span class="v">18 transaksi</span></div>' +
+        '<div class="app-lr"><span>Total Penjualan (Omzet)</span><span class="v">Rp 486.000</span></div>' +
+        '<div class="app-lr"><span>Total Harga Modal</span><span class="v neg">-Rp 301.000</span></div>' +
+        '<div class="app-lr"><span>Laba Kotor</span><span class="v pos">Rp 185.000</span></div>' +
+        '<div class="app-lr"><span>Biaya Pengeluaran</span><span class="v neg">-Rp 25.000</span></div>' +
+        '<div class="app-lr total"><span>Untung Bersih</span><span class="v pos">Rp 160.000</span></div></div>' +
+        '<div class="app-sec"><h5>Rekap Metode Pembayaran</h5>' +
+        '<div class="app-lr"><span>Tunai</span><span class="v">Rp 320.000</span></div>' +
+        '<div class="app-lr"><span>QRIS</span><span class="v">Rp 120.000</span></div>' +
+        '<div class="app-lr"><span>Transfer</span><span class="v">Rp 46.000</span></div>' +
+        '<div class="app-lr"><span>E-Wallet</span><span class="v">Rp 0</span></div>' +
+        '<div class="app-lr"><span>Kasbon</span><span class="v">Rp 0</span></div></div>' +
+        '<div class="app-btnrow"><span class="app-btn">⤓ Ekspor CSV</span><span class="app-btn fill">Bagikan WA</span></div>' +
+        appNav("laporan") +
+        '</div>'
+    },
+    pengaturan: {
+      title: "Pengaturan — profil toko, keamanan, dan data",
+      desc: "Semua pengaturan dikelompokkan rapi: Toko & Keamanan, Aturan Kasir & Tampilan, sampai Cadangan & Ekspor Data.",
+      points: ["Profil warung, logo & struk, plus printer thermal Bluetooth 58mm/80mm","Lisensi & nomor seri, peran aktif (Pemilik/Kasir), dan PIN keamanan","Aturan pembulatan & pajak, tema & ukuran huruf, cadangan dan ekspor data"],
+      mock:
+        '<div class="app-screen">' +
+        '<div class="app-title"><b>Pengaturan</b><span class="sub">Kelola profil warung, aturan kasir, keamanan &amp; cadangan</span></div>' +
+        '<div class="app-prof"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span><div><b>Toko Retail</b><span class="sub">Warung Makan</span><br><span class="role">Pemilik · Pemilik</span></div><span class="ubah">Ubah</span></div>' +
+        '<div class="app-chips"><span class="app-chip on">Semua</span><span class="app-chip">Toko &amp; Kasir</span><span class="app-chip">Aturan &amp; Tema</span><span class="app-chip">Data</span><span class="app-chip">Bantuan</span></div>' +
+        '<div class="app-sec-title">Toko &amp; Keamanan</div>' +
+        '<div class="app-sec" style="padding-top:6px;padding-bottom:6px">' +
+        '<div class="app-setrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/></svg></span><div class="tx"><b>Profil Warung, Logo &amp; Struk</b><span>Struk &amp; QRIS toko kamu</span></div><span class="chev">›</span></div>' +
+        '<div class="app-setrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span><div class="tx"><b>Printer Thermal Bluetooth</b><span>Cetak struk 58mm / 80mm</span></div><span class="tag">Atur</span><span class="chev">›</span></div>' +
+        '<div class="app-setrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5"/><path d="M15.5 7.5 19 11"/></svg></span><div class="tx"><b>Lisensi &amp; Nomor Seri</b><span>RKSR-••••-••••-•••• · aktif</span></div><span class="tag">PRO</span><span class="chev">›</span></div>' +
+        '<div class="app-setrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div class="tx"><b>Peran Aktif</b><span>Pemilik (Pemilik)</span></div><span class="tag">Pemilik</span><span class="chev">›</span></div>' +
+        '<div class="app-setrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div class="tx"><b>PIN Keamanan</b><span>Opsional 4–6 digit</span></div><span class="tag">Atur</span><span class="chev">›</span></div>' +
+        '</div>' +
+        '<div class="app-sec-title">Aturan Kasir &amp; Tampilan</div>' +
+        '<div class="app-sec" style="padding-top:6px;padding-bottom:6px">' +
+        '<div class="app-setrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8"/></svg></span><div class="tx"><b>Pembulatan &amp; Pajak</b><span>Tanpa pembulatan · Pajak 0%</span></div><span class="chev">›</span></div>' +
+        '<div class="app-setrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a4 4 0 0 0 0 8 5 5 0 0 1 5 5 4 4 0 0 0 4-4"/></svg></span><div class="tx"><b>Tema &amp; Ukuran Huruf</b><span>Terang · Huruf Normal</span></div><span class="chev">›</span></div>' +
+        '</div>' +
+        appNav("pengaturan") +
+        '</div>'
+    }
+  };
+  var tabs = document.querySelectorAll(".tab");
+  var scrTitle = document.getElementById("scr-title");
+  var scrDesc = document.getElementById("scr-desc");
+  var scrPoints = document.getElementById("scr-points");
+  var scrMock = document.getElementById("scr-mock");
+  var checkSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E9F42" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  /* Bar status iOS untuk mockup: jam + sinyal + Wi-Fi + baterai */
+  var statusBar = '<div class="app-status"><span>21:41</span><span class="app-status-ic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="10" r="1.15" fill="currentColor" stroke="none"/></svg><svg width="25" height="12" viewBox="0 0 27 12" fill="none" aria-hidden="true"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="currentColor" opacity=".45" stroke-width="1.1"/><rect x="2.2" y="2.2" width="15" height="7.6" rx="1.8" fill="currentColor"/><path d="M24.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".6"/></svg></span></div>';
+  /* Frame iPhone titanium + tombol fisik yang membungkus layar mockup */
+  var phoneFrameOpen = '<div class="iphone"><span class="phone-btn pb-action" aria-hidden="true"></span><span class="phone-btn pb-volup" aria-hidden="true"></span><span class="phone-btn pb-voldown" aria-hidden="true"></span><span class="phone-btn pb-power" aria-hidden="true"></span><div class="iphone-screen">';
+  function showScreen(key){
+    var s = screens[key]; if(!s) return;
+    scrTitle.textContent = s.title;
+    scrDesc.textContent = s.desc;
+    scrPoints.innerHTML = s.points.map(function(p){ return "<li>" + checkSvg + "<span>" + p + "</span></li>"; }).join("");
+    scrMock.innerHTML = phoneFrameOpen + s.mock.replace('<div class="app-screen">', '<div class="app-screen">' + statusBar) + '</div></div>';
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-screen") === key ? "true" : "false"); });
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ showScreen(t.getAttribute("data-screen")); }); });
+  showScreen("beranda");
+
+  /* ---------- Pricing calculator ---------- */
+  var selectedMonths = 1;
+  var durBtns = document.querySelectorAll(".dur");
+  var calcLabel = document.getElementById("calc-label");
+  var calcTotal = document.getElementById("calc-total");
+  var formDurasi = document.getElementById("f-durasi");
+  function setMonths(m, syncForm){
+    selectedMonths = m;
+    durBtns.forEach(function(b){ b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-months"),10) === m ? "true" : "false"); });
+    calcLabel.textContent = "Total untuk " + m + " bulan";
+    calcTotal.textContent = rp(HARGA * m);
+    if(syncForm && formDurasi) formDurasi.value = String(m);
+  }
+  durBtns.forEach(function(b){ b.addEventListener("click", function(){ setMonths(parseInt(b.getAttribute("data-months"),10), true); }); });
+  if(formDurasi){ formDurasi.addEventListener("change", function(){ setMonths(parseInt(formDurasi.value,10), false); }); }
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
+  }
+
+  /* ---------- Copy email ---------- */
+  document.getElementById("btn-copy").addEventListener("click", function(){
+    function done(){ showToast("Alamat email tersalin: " + EMAIL_TUJUAN); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(EMAIL_TUJUAN).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = EMAIL_TUJUAN; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ showToast("Salin manual: " + EMAIL_TUJUAN); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- Order form -> mailto ---------- */
+  var form = document.getElementById("order-form");
+  var preview = document.getElementById("mail-preview");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nama = document.getElementById("f-nama").value.trim();
+    var toko = document.getElementById("f-toko").value.trim();
+    var email = document.getElementById("f-email").value.trim();
+    var bulan = parseInt(formDurasi.value, 10) || 1;
+    var catatan = document.getElementById("f-catatan").value.trim();
+    if(!nama || !toko || !email){ showToast("Lengkapi dulu nama, nama toko, dan email kamu."); return; }
+    var total = rp(HARGA * bulan);
+    var bodyLines = [
+      "Halo, saya mau pesan serial R-kasir.",
+      "",
+      "Nama: " + nama,
+      "Nama toko: " + toko,
+      "Email penerima serial: " + email,
+      "Paket: R-kasir — " + bulan + " bulan",
+      "Total: " + total + " (Rp10.000 x " + bulan + " bulan)",
+      catatan ? "Catatan: " + catatan : null,
+      "",
+      "Mohon info cara pembayarannya. Terima kasih."
+    ].filter(function(x){ return x !== null; });
+    var subject = "Pesan Serial R-kasir — " + toko + " (" + bulan + " bulan)";
+    preview.textContent = "Isi email yang akan terkirim:\n\nSubjek: " + subject + "\n\n" + bodyLines.join("\n");
+    preview.classList.add("show");
+    var mailLink = document.createElement("a");
+    mailLink.href = "mailto:" + EMAIL_TUJUAN + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyLines.join("\n"));
+    mailLink.style.display = "none";
+    document.body.appendChild(mailLink);
+    mailLink.click();
+    document.body.removeChild(mailLink);
+    showToast("Aplikasi email dibuka — tinggal tekan Kirim di sana.");
+  });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* ---------- Bilah progres scroll ---------- */
+  var bar = document.getElementById("scroll-progress-bar");
+
+  /* ---------- Parallax: elemen [data-px] bergerak mengikuti scroll dengan kecepatan berbeda ---------- */
+  var pxEls = Array.prototype.slice.call(document.querySelectorAll("[data-px]"));
+  /* Kartu fitur & langkah ikut parallax halus bergantian arah, agar seluruh halaman terasa hidup */
+  Array.prototype.forEach.call(document.querySelectorAll(".feat, .step"), function(el, i){
+    if(!el.hasAttribute("data-px")){
+      el.setAttribute("data-px", i % 2 ? "-0.045" : "0.045");
+      el.setAttribute("data-px-max", "20");
+      pxEls.push(el);
+    }
+  });
+  /* Parallax mouse (hanya pointer halus): lapisan hero ikut bergerak mengikuti kursor */
+  var mx = 0, my = 0;
+  if(!reduced && window.matchMedia && window.matchMedia("(pointer: fine)").matches){
+    document.addEventListener("mousemove", function(e){
+      mx = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+      my = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
+      onScroll();
+    }, { passive: true });
+  }
+  var ticking = false;
+  function updateParallax(){
+    ticking = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var st = window.scrollY || window.pageYOffset || 0;
+    if(bar){
+      var max = document.documentElement.scrollHeight - vh;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, st / max)) : 0) + ")";
+    }
+    if(reduced) return;
+    var vc = st + vh / 2;
+    for(var i = 0; i < pxEls.length; i++){
+      var el = pxEls[i];
+      var r = el.getBoundingClientRect();
+      if(r.bottom < -240 || r.top > vh + 240) continue;
+      var prevTy = parseFloat(el.getAttribute("data-ty") || "0") || 0;
+      var centerDoc = r.top + st - prevTy + r.height / 2;
+      var speed = parseFloat(el.getAttribute("data-px")) || 0;
+      var target = (centerDoc - vc) * speed;
+      var maxT = parseFloat(el.getAttribute("data-px-max") || "260") || 260;
+      if(target > maxT) target = maxT;
+      if(target < -maxT) target = -maxT;
+      el.setAttribute("data-ty", String(target));
+      var mxd = parseFloat(el.getAttribute("data-mx") || "0") || 0;
+      var tx = mxd ? mx * mxd : 0;
+      var ty = target + (mxd ? my * mxd : 0);
+      var tr = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0)";
+      if(el.hasAttribute("data-tilt")) tr += " rotate(" + (target * 0.03).toFixed(2) + "deg)";
+      if(el.hasAttribute("data-spin")) tr += " rotate(" + (st * (parseFloat(el.getAttribute("data-spin")) || 0)).toFixed(1) + "deg)";
+      el.style.transform = tr;
+    }
+  }
+  function onScroll(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(updateParallax); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  updateParallax();
+
+  /* ---------- Reveal halus saat bagian masuk layar ---------- */
+  if(reduced || !("IntersectionObserver" in window)) return;
+  var rvEls = Array.prototype.slice.call(document.querySelectorAll(
+    ".sec-head, .feat, .step, .screen-panel, .price-band, .form-card, .order-steps li, .faq details, .final, .stat, .tabs"
+  ));
+  rvEls.forEach(function(el, i){
+    el.classList.add("rv");
+    el.style.transitionDelay = ((i % 4) * 90) + "ms";
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var t = e.target;
+        t.classList.add("in");
+        io.unobserve(t);
+        setTimeout(function(){ t.style.transitionDelay = "0ms"; }, 1000);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+  rvEls.forEach(function(el){ io.observe(el); });
+  /* Pengaman: semua konten tetap tampil walau observer tidak terpicu */
+  setTimeout(function(){ rvEls.forEach(function(el){ el.classList.add("in"); }); }, 2600);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* ---------- Versi otomatis: baca version.json yang sama dengan yang dibaca aplikasi ----------
+     Setiap halaman dibuka, website mengambil latest_version + download_url dari repo
+     r-kasir-server di GitHub, lalu memperbarui semua label versi dan link unduh.
+     Jadi Ryan cukup update version.json + Release di GitHub saat rilis — website ikut sendiri,
+     tanpa perlu edit/tempel ulang. Jika pengambilan gagal (offline / GitHub lambat),
+     halaman tetap memakai versi cadangan yang tertulis di HTML (v1.5). */
+  var SOURCES = [
+    "https://raw.githubusercontent.com/ryanototat/r-kasir-server/main/version.json",
+    "https://cdn.jsdelivr.net/gh/ryanototat/r-kasir-server@main/version.json"
+  ];
+  var DL_PREFIX = "https://github.com/ryanototat/r-kasir-server/releases/download/";
+
+  function applyVersion(data){
+    if(!data) return false;
+    var ver = String(data.latest_version || "").trim().replace(/^v/i, "");
+    var url = String(data.download_url || "").trim();
+    if(!/^\d+\.\d+(\.\d+)?$/.test(ver)) return false;
+    if(url.indexOf(DL_PREFIX) !== 0) return false;
+    var label = "v" + ver;
+    var vers = document.querySelectorAll("[data-app-version]");
+    for(var i = 0; i < vers.length; i++){ vers[i].textContent = label; }
+    var dls = document.querySelectorAll("[data-app-download]");
+    for(var j = 0; j < dls.length; j++){
+      dls[j].setAttribute("href", url);
+      dls[j].setAttribute("aria-label", "Unduh APK R-kasir " + label);
+    }
+    return true;
+  }
+
+  function fetchJson(url, timeoutMs){
+    return new Promise(function(resolve, reject){
+      var done = false;
+      var timer = setTimeout(function(){ if(!done){ done = true; reject(new Error("timeout")); } }, timeoutMs);
+      var bust = url + (url.indexOf("?") === -1 ? "?" : "&") + "_=" + Date.now();
+      fetch(bust, { cache: "no-store" }).then(function(res){
+        if(!res.ok) throw new Error("http " + res.status);
+        return res.json();
+      }).then(function(json){
+        if(!done){ done = true; clearTimeout(timer); resolve(json); }
+      }).catch(function(err){
+        if(!done){ done = true; clearTimeout(timer); reject(err); }
+      });
+    });
+  }
+
+  function loadFrom(idx){
+    if(idx >= SOURCES.length) return; /* semua sumber gagal: tetap di versi cadangan HTML */
+    fetchJson(SOURCES[idx], 6000).then(function(data){
+      if(!applyVersion(data)) loadFrom(idx + 1);
+    }).catch(function(){ loadFrom(idx + 1); });
+  }
+
+  if(window.fetch){
+    if(document.readyState === "loading"){
+      document.addEventListener("DOMContentLoaded", function(){ loadFrom(0); });
+    } else { loadFrom(0); }
+  }
+})();
+</script>
+</body>
+</html>
