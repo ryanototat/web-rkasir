@@ -7,7 +7,7 @@
 <script>(function(){try{var t=localStorage.getItem("rkasir-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 <link rel="icon" href="data:," />
 <title>R-kasir — Aplikasi Kasir untuk Warung & UMKM</title>
-<meta name="description" content="R-kasir adalah aplikasi kasir (POS) Android untuk warung dan UMKM Indonesia. Kasir, stok, kasbon, pengeluaran, laporan, dan cadangan cloud. Rp10.000/bulan." />
+<meta name="description" content="R-kasir adalah aplikasi kasir (POS) Android untuk warung dan UMKM Indonesia. Kasir, stok, kasbon, pengeluaran, laporan, dan cadangan cloud. Rp10.000/bulan, atau Lifetime Rp135.000 sekali bayar untuk PRO & BISNIS." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -290,6 +290,13 @@
   .dur{border:1.5px solid #CBDACF;background:#fff;border-radius:13px;padding:10px 4px;cursor:pointer;text-align:center;font-weight:700;font-size:14px;color:#40584B;line-height:1.25}
   .dur small{display:block;font-weight:600;font-size:11.5px;color:#6B7F72}
   .dur[aria-pressed="true"]{border-color:#19B24B;background:#D3F7DF;color:#0C6B33}
+  .dur-lifetime{grid-column:1/-1;border-color:#C9A24B;background:#FFF8E1;color:#7A5514}
+  .dur-lifetime small{color:#9A7B2D}
+  .dur-lifetime[aria-pressed="true"]{border-color:#C9A24B;background:#F7ECD2;color:#7A5514}
+  .lifetime-box{margin-top:18px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);border-radius:16px;padding:16px 18px}
+  .lifetime-box b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+  .lifetime-box b span{color:#FCD34D}
+  .lifetime-box p{margin:0;font-size:14.5px}
   .calc-total{display:flex;justify-content:space-between;align-items:center;background:#E2F9E9;border-radius:13px;padding:14px 16px;margin-bottom:16px}
   .calc-total span{font-size:13.5px;font-weight:600;color:#5A7263}
   .calc-total b{font-size:23px;letter-spacing:-.02em}
@@ -579,6 +586,7 @@
         </div>
         <div class="hero-meta">
           <span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Rp10.000/bulan, semua fitur</span>
+          <span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Lifetime Rp135.000 sekali bayar — PRO &amp; BISNIS</span>
           <span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Android 7.0 ke atas</span>
           <span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Update otomatis dari aplikasi</span>
         </div>
@@ -663,7 +671,7 @@
   <!-- STRIP -->
   <div class="strip">
     <div class="wrap strip-in">
-      <div class="stat"><b>Rp10.000</b><span>per bulan — tanpa biaya lain</span></div>
+      <div class="stat"><b>Rp10.000/bln · Rp135rb Lifetime</b><span>per bulan, atau sekali bayar untuk PRO &amp; BISNIS</span></div>
       <div class="stat"><b>5 menu utama</b><span>Beranda, Kasir, Produk, Laporan, Pengaturan</span></div>
       <div class="stat"><b>Android 7.0+</b><span>Ringan, jalan di HP kelas warung</span></div>
     </div>
@@ -762,22 +770,28 @@
             <h2>Satu harga, semua fitur terbuka</h2>
             <div class="price-big"><span class="rp">Rp</span><span class="amt">10.000</span><span class="per">/ bulan</span></div>
             <p>Tidak ada paket bertingkat yang mengunci fitur. Bayar per bulan, serial dikirim ke email kamu, dan aplikasi langsung aktif penuh — termasuk update versi berikutnya selama masa aktif.</p>
+            <div class="lifetime-box">
+              <b>Baru — Durasi Lifetime <span>Rp135.000</span></b>
+              <p>Tersedia untuk paket <b style="display:inline;font-size:inherit;color:#fff">PRO</b> dan <b style="display:inline;font-size:inherit;color:#fff">BISNIS</b>. Sekali bayar Rp135.000, serial aktif selamanya — tanpa perpanjangan dan tanpa bayar bulanan lagi.</p>
+            </div>
             <ul class="incl">
               <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Kasir, produk &amp; stok, kasbon, pengeluaran, laporan</li>
               <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Cadangan cloud terikat akun Google kamu</li>
               <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> PIN Lock + login Google</li>
               <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Update otomatis — pop-up muncul di aplikasi saat versi baru rilis</li>
               <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Bantuan aktivasi lewat email</li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Opsi Lifetime di PRO &amp; BISNIS — Rp135.000 sekali bayar, aktif selamanya</li>
             </ul>
           </div>
           <div class="calc" data-px="0.05" data-px-max="42">
             <h3>Hitung total langganan</h3>
-            <p>Pilih durasi — totalnya langsung terlihat. Makin lama, makin jarang urus perpanjangan.</p>
+            <p>Pilih durasi — totalnya langsung terlihat. Makin lama, makin jarang urus perpanjangan. Atau pilih Lifetime dan selesai sekali bayar.</p>
             <div class="dur-grid" role="group" aria-label="Pilih durasi langganan">
-              <button type="button" class="dur" data-months="1" aria-pressed="true">1 bulan<small>Rp10.000</small></button>
-              <button type="button" class="dur" data-months="3" aria-pressed="false">3 bulan<small>Rp30.000</small></button>
-              <button type="button" class="dur" data-months="6" aria-pressed="false">6 bulan<small>Rp60.000</small></button>
-              <button type="button" class="dur" data-months="12" aria-pressed="false">12 bulan<small>Rp120.000</small></button>
+              <button type="button" class="dur" data-months="1" data-duration="1" aria-pressed="true">1 bulan<small>Rp10.000</small></button>
+              <button type="button" class="dur" data-months="3" data-duration="3" aria-pressed="false">3 bulan<small>Rp30.000</small></button>
+              <button type="button" class="dur" data-months="6" data-duration="6" aria-pressed="false">6 bulan<small>Rp60.000</small></button>
+              <button type="button" class="dur" data-months="12" data-duration="12" aria-pressed="false">12 bulan<small>Rp120.000</small></button>
+              <button type="button" class="dur dur-lifetime" data-months="lifetime" data-duration="lifetime" aria-pressed="false">Lifetime — PRO &amp; BISNIS<small>Rp135.000 · sekali bayar, aktif selamanya</small></button>
             </div>
             <div class="calc-total"><span id="calc-label">Total untuk 1 bulan</span><b id="calc-total">Rp10.000</b></div>
             <a class="btn btn-brand" href="#beli" id="calc-cta">Pesan Durasi Ini via WhatsApp / Email</a>
@@ -799,8 +813,8 @@
       </div>
       <div class="order-grid">
         <ol class="order-steps">
-          <li><span class="n">1</span><div><b>Isi formulir pesanan</b><p>Nama, nama toko, email, dan durasi langganan. Klik <b>Kirim via WhatsApp</b> — WhatsApp terbuka ke nomor penjual dengan isi pesanan yang sudah lengkap, atau klik kirim via email kalau lebih nyaman pakai email.</p></div></li>
-          <li><span class="n">2</span><div><b>Terima instruksi pembayaran</b><p>Balasan lewat WhatsApp / email berisi cara pembayaran sebesar total durasi yang kamu pilih (Rp10.000 × jumlah bulan).</p></div></li>
+          <li><span class="n">1</span><div><b>Isi formulir pesanan</b><p>Nama, nama toko, email, paket (PRO / BISNIS), dan durasi — termasuk opsi Lifetime. Klik <b>Kirim via WhatsApp</b> — WhatsApp terbuka ke nomor penjual dengan isi pesanan yang sudah lengkap, atau klik kirim via email kalau lebih nyaman pakai email.</p></div></li>
+          <li><span class="n">2</span><div><b>Terima instruksi pembayaran</b><p>Balasan lewat WhatsApp / email berisi cara pembayaran sebesar total yang kamu pilih (Rp10.000 × jumlah bulan, atau Rp135.000 sekali bayar untuk Lifetime).</p></div></li>
           <li><span class="n">3</span><div><b>Serial dikirim ke email kamu</b><p>Setelah pembayaran terkonfirmasi, kode serial berformat <span class="mono">RKSR-XXXX-XXXX-XXXX</span> dikirim ke email yang kamu isi di formulir. Simpan pesan itu sebagai bukti pembelian.</p></div></li>
         </ol>
 
@@ -809,7 +823,7 @@
           <div class="form-row">
             <div class="field">
               <label for="f-nama">Nama kamu</label>
-              <input id="f-nama" name="nama" type="text" placeholder="cth. Agung" autocomplete="name" required />
+              <input id="f-nama" name="nama" type="text" placeholder="cth. Ryan" autocomplete="name" required />
             </div>
             <div class="field">
               <label for="f-toko">Nama toko / warung</label>
@@ -822,14 +836,22 @@
               <input id="f-email" name="email" type="email" placeholder="email untuk menerima serial" autocomplete="email" required />
             </div>
             <div class="field">
-              <label for="f-durasi">Durasi langganan</label>
-              <select id="f-durasi" name="durasi">
-                <option value="1">1 bulan — Rp10.000</option>
-                <option value="3">3 bulan — Rp30.000</option>
-                <option value="6">6 bulan — Rp60.000</option>
-                <option value="12">12 bulan — Rp120.000</option>
+              <label for="f-paket">Paket</label>
+              <select id="f-paket" name="paket">
+                <option value="PRO">PRO</option>
+                <option value="BISNIS">BISNIS</option>
               </select>
             </div>
+          </div>
+          <div class="field">
+            <label for="f-durasi">Durasi langganan</label>
+            <select id="f-durasi" name="durasi">
+              <option value="1">1 bulan — Rp10.000</option>
+              <option value="3">3 bulan — Rp30.000</option>
+              <option value="6">6 bulan — Rp60.000</option>
+              <option value="12">12 bulan — Rp120.000</option>
+              <option value="lifetime">Lifetime (PRO &amp; BISNIS) — Rp135.000 sekali bayar</option>
+            </select>
           </div>
           <div class="field">
             <label for="f-catatan">Catatan (opsional)</label>
@@ -893,7 +915,11 @@
       <div class="faq">
         <details>
           <summary>Berapa harga R-kasir? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="a"><p>Rp10.000 per bulan, semua fitur terbuka. Kamu bisa pesan 1, 3, 6, atau 12 bulan sekaligus — totalnya tinggal dikalikan (3 bulan = Rp30.000, 12 bulan = Rp120.000).</p></div>
+          <div class="a"><p>Rp10.000 per bulan, semua fitur terbuka. Kamu bisa pesan 1, 3, 6, atau 12 bulan sekaligus — totalnya tinggal dikalikan (3 bulan = Rp30.000, 12 bulan = Rp120.000). Atau pilih durasi Lifetime seharga Rp135.000 sekali bayar.</p></div>
+        </details>
+        <details>
+          <summary>Apa itu paket Lifetime? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>Lifetime adalah pilihan durasi untuk paket <b>PRO</b> dan <b>BISNIS</b>: bayar sekali <b>Rp135.000</b>, serial aktif selamanya tanpa masa berlaku dan tanpa perpanjangan bulanan. Pilih paket PRO atau BISNIS dan durasi Lifetime di formulir <a href="#beli" style="color:var(--brand);font-weight:700">Beli Serial</a>, lalu kirim via WhatsApp atau email seperti biasa.</p></div>
         </details>
         <details>
           <summary>Bagaimana cara membeli serialnya? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -930,7 +956,7 @@
         <span class="px-glow glow-c" data-px="0.22" aria-hidden="true"></span>
         <span class="px-glow glow-d" data-px="-0.26" aria-hidden="true"></span>
         <h2>Mulai rapikan kasir toko kamu bulan ini</h2>
-        <p>Rp10.000/bulan untuk kasir, stok, kasbon, dan laporan yang tercatat rapi. Pesan serialnya lewat WhatsApp atau email sekarang.</p>
+        <p>Rp10.000/bulan untuk kasir, stok, kasbon, dan laporan yang tercatat rapi — atau Lifetime Rp135.000 sekali bayar untuk PRO &amp; BISNIS. Pesan serialnya lewat WhatsApp atau email sekarang.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
           <a class="btn" href="#beli">Pesan Serial via WhatsApp
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -958,6 +984,7 @@
 (function(){
   "use strict";
   var HARGA = 10000;
+  var HARGA_LIFETIME = 135000;
   var EMAIL_TUJUAN = "ryanadiwinoto@gmail.com";
   var WA_TUJUAN = "6281383929035";
 
@@ -1116,20 +1143,29 @@
   showScreen("beranda");
 
   /* ---------- Pricing calculator ---------- */
-  var selectedMonths = 1;
+  var selectedDuration = "1";
   var durBtns = document.querySelectorAll(".dur");
   var calcLabel = document.getElementById("calc-label");
   var calcTotal = document.getElementById("calc-total");
   var formDurasi = document.getElementById("f-durasi");
-  function setMonths(m, syncForm){
-    selectedMonths = m;
-    durBtns.forEach(function(b){ b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-months"),10) === m ? "true" : "false"); });
-    calcLabel.textContent = "Total untuk " + m + " bulan";
-    calcTotal.textContent = rp(HARGA * m);
-    if(syncForm && formDurasi) formDurasi.value = String(m);
+  function setDuration(val, syncForm){
+    selectedDuration = String(val);
+    durBtns.forEach(function(b){
+      var bv = b.getAttribute("data-duration") || b.getAttribute("data-months");
+      b.setAttribute("aria-pressed", bv === selectedDuration ? "true" : "false");
+    });
+    if(selectedDuration === "lifetime"){
+      calcLabel.textContent = "Total Lifetime — sekali bayar (PRO & BISNIS)";
+      calcTotal.textContent = rp(HARGA_LIFETIME);
+    } else {
+      var m = parseInt(selectedDuration, 10) || 1;
+      calcLabel.textContent = "Total untuk " + m + " bulan";
+      calcTotal.textContent = rp(HARGA * m);
+    }
+    if(syncForm && formDurasi) formDurasi.value = selectedDuration;
   }
-  durBtns.forEach(function(b){ b.addEventListener("click", function(){ setMonths(parseInt(b.getAttribute("data-months"),10), true); }); });
-  if(formDurasi){ formDurasi.addEventListener("change", function(){ setMonths(parseInt(formDurasi.value,10), false); }); }
+  durBtns.forEach(function(b){ b.addEventListener("click", function(){ setDuration(b.getAttribute("data-duration") || b.getAttribute("data-months"), true); }); });
+  if(formDurasi){ formDurasi.addEventListener("change", function(){ setDuration(formDurasi.value, false); }); }
 
   /* ---------- Toast ---------- */
   var toast = document.getElementById("toast");
@@ -1163,24 +1199,32 @@
     var nama = document.getElementById("f-nama").value.trim();
     var toko = document.getElementById("f-toko").value.trim();
     var email = document.getElementById("f-email").value.trim();
-    var bulan = parseInt(formDurasi.value, 10) || 1;
+    var paketEl = document.getElementById("f-paket");
+    var paket = paketEl ? paketEl.value : "PRO";
+    var durRaw = formDurasi.value;
+    var isLifetime = durRaw === "lifetime";
+    var bulan = isLifetime ? 0 : (parseInt(durRaw, 10) || 1);
     var catatan = document.getElementById("f-catatan").value.trim();
     if(!nama || !toko || !email){ showToast("Lengkapi dulu nama, nama toko, dan email kamu."); return null; }
-    var total = rp(HARGA * bulan);
+    var total = isLifetime ? rp(HARGA_LIFETIME) : rp(HARGA * bulan);
+    var paketLine = isLifetime ? "Paket: R-kasir " + paket + " — Lifetime" : "Paket: R-kasir " + paket + " — " + bulan + " bulan";
+    var durasiLine = isLifetime ? "Durasi: Lifetime (sekali bayar, aktif selamanya)" : "Durasi: " + bulan + " bulan";
+    var totalLine = isLifetime ? "Total: " + total + " (sekali bayar — Lifetime)" : "Total: " + total + " (Rp10.000 x " + bulan + " bulan)";
     var bodyLines = [
       "Halo, saya mau pesan serial R-kasir.",
       "",
       "Nama: " + nama,
       "Nama toko: " + toko,
       "Email penerima serial: " + email,
-      "Paket: R-kasir — " + bulan + " bulan",
-      "Durasi: " + bulan + " bulan",
-      "Total: " + total + " (Rp10.000 x " + bulan + " bulan)",
+      paketLine,
+      durasiLine,
+      totalLine,
       catatan ? "Catatan: " + catatan : null,
       "",
       "Mohon info cara pembayarannya. Terima kasih."
     ].filter(function(x){ return x !== null; });
-    return { nama: nama, toko: toko, email: email, bulan: bulan, catatan: catatan, total: total, bodyLines: bodyLines, subject: "Pesan Serial R-kasir — " + toko + " (" + bulan + " bulan)" };
+    var subject = isLifetime ? "Pesan Serial R-kasir — " + toko + " (Lifetime " + paket + ")" : "Pesan Serial R-kasir — " + toko + " (" + bulan + " bulan)";
+    return { nama: nama, toko: toko, email: email, paket: paket, bulan: bulan, isLifetime: isLifetime, catatan: catatan, total: total, bodyLines: bodyLines, subject: subject };
   }
   var btnWa = document.getElementById("btn-wa");
   if(btnWa){
