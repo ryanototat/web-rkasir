@@ -89,6 +89,16 @@
   :root[data-theme="dark"] .theme-toggle .ic-moon{display:none}
   .btn-amber{background:#F59E0B;color:#231400}
   .btn-amber:hover{background:#D97706;color:#fff}
+  .btn-wa{background:#25D366;color:#062E16}
+  .btn-wa:hover{background:#1EBE5A;color:#041F0F}
+  .btn-wa-outline{background:var(--surface);border-color:#25D366;color:#0E7A3A}
+  .btn-wa-outline:hover{background:#E6FCEF;border-color:#1EBE5A;color:#0A5C2C}
+  :root[data-theme="dark"] .btn-wa-outline{color:#4ADE80;border-color:#25D366}
+  :root[data-theme="dark"] .btn-wa-outline:hover{background:#0E3D1E}
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:80;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(18,140,74,.38),0 2px 8px rgba(0,0,0,.18);text-decoration:none}
+  .wa-float:hover{background:#1EBE5A}
+  .wa-float:active{transform:scale(.96)}
+  @media(max-width:520px){.wa-float{right:14px;bottom:14px;width:54px;height:54px}}
   /* HERO */
   .hero{padding:52px 0 28px;overflow:hidden}
   .hero-grid{display:grid;gap:44px;align-items:center}
@@ -561,7 +571,7 @@
           </a>
           <a class="btn btn-ghost" href="#beli">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-            Beli Serial via Email
+            Beli Serial via WhatsApp / Email
           </a>
           <a class="btn btn-ghost" href="#fitur">Lihat Fitur
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
@@ -770,8 +780,8 @@
               <button type="button" class="dur" data-months="12" aria-pressed="false">12 bulan<small>Rp120.000</small></button>
             </div>
             <div class="calc-total"><span id="calc-label">Total untuk 1 bulan</span><b id="calc-total">Rp10.000</b></div>
-            <a class="btn btn-brand" href="#beli" id="calc-cta">Pesan Durasi Ini via Email</a>
-            <p class="calc-note">Pembayaran &amp; pengiriman serial diatur lewat balasan email — tidak ada pembayaran otomatis di halaman ini.</p>
+            <a class="btn btn-brand" href="#beli" id="calc-cta">Pesan Durasi Ini via WhatsApp / Email</a>
+            <p class="calc-note">Pembayaran &amp; pengiriman serial diatur lewat balasan WhatsApp / email — tidak ada pembayaran otomatis di halaman ini.</p>
           </div>
         </div>
       </div>
@@ -784,23 +794,22 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Beli Serial</p>
-        <h2>Pesan serial lewat email, 3 langkah</h2>
-        <p>Penjualan serial R-kasir ditangani langsung lewat email supaya tercatat rapi. Isi formulir di samping — email pesananmu tersusun otomatis, tinggal kirim.</p>
+        <h2>Pesan serial lewat WhatsApp atau email</h2>
+        <p>Isi formulir di samping, lalu kirim lewat WhatsApp atau email — pesan pesananmu tersusun otomatis (nama, toko, paket, durasi, dan total), tinggal kirim. Paling cepat lewat WhatsApp.</p>
       </div>
       <div class="order-grid">
         <ol class="order-steps">
-          <li><span class="n">1</span><div><b>Isi formulir pesanan</b><p>Nama, nama toko, dan durasi langganan. Klik tombol kirim — aplikasi email kamu terbuka dengan isi yang sudah tersusun.</p></div></li>
-          <li><span class="n">2</span><div><b>Terima instruksi pembayaran</b><p>Balasan email berisi cara pembayaran sebesar total durasi yang kamu pilih (Rp10.000 × jumlah bulan).</p></div></li>
-          <li><span class="n">3</span><div><b>Serial dikirim ke email kamu</b><p>Setelah pembayaran terkonfirmasi, kode serial berformat <span class="mono">RKSR-XXXX-XXXX-XXXX</span> dikirim ke email yang sama. Simpan email itu sebagai bukti pembelian.</p></div></li>
+          <li><span class="n">1</span><div><b>Isi formulir pesanan</b><p>Nama, nama toko, email, dan durasi langganan. Klik <b>Kirim via WhatsApp</b> — WhatsApp terbuka ke nomor penjual dengan isi pesanan yang sudah lengkap, atau klik kirim via email kalau lebih nyaman pakai email.</p></div></li>
+          <li><span class="n">2</span><div><b>Terima instruksi pembayaran</b><p>Balasan lewat WhatsApp / email berisi cara pembayaran sebesar total durasi yang kamu pilih (Rp10.000 × jumlah bulan).</p></div></li>
+          <li><span class="n">3</span><div><b>Serial dikirim ke email kamu</b><p>Setelah pembayaran terkonfirmasi, kode serial berformat <span class="mono">RKSR-XXXX-XXXX-XXXX</span> dikirim ke email yang kamu isi di formulir. Simpan pesan itu sebagai bukti pembelian.</p></div></li>
         </ol>
 
         <form class="form-card" id="order-form">
           <h3>Formulir Pesan Serial</h3>
-          <p>Tujuan email: <a href="mailto:Admin R-kasir" style="font-weight:700;color:var(--brand)">Admin R-kasir</a></p>
           <div class="form-row">
             <div class="field">
               <label for="f-nama">Nama kamu</label>
-              <input id="f-nama" name="nama" type="text" placeholder="cth. Ryan" autocomplete="name" required />
+              <input id="f-nama" name="nama" type="text" placeholder="cth. Agung" autocomplete="name" required />
             </div>
             <div class="field">
               <label for="f-toko">Nama toko / warung</label>
@@ -827,9 +836,13 @@
             <textarea id="f-catatan" name="catatan" placeholder="cth. Email ini juga yang dipakai login Google di aplikasi"></textarea>
           </div>
           <div class="form-actions">
+            <button type="button" class="btn btn-wa" id="btn-wa">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              Kirim Pesanan via WhatsApp
+            </button>
             <button type="submit" class="btn btn-brand">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-              Kirim Pesanan via Email
+              Kirim via Email
             </button>
             <button type="button" class="btn btn-ghost" id="btn-copy">Salin Alamat Email</button>
           </div>
@@ -884,7 +897,7 @@
         </details>
         <details>
           <summary>Bagaimana cara membeli serialnya? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="a"><p>Semua pembelian lewat email ke <b>ryanadiwinoto@gmail.com</b>. Isi formulir di bagian <a href="#beli" style="color:var(--brand);font-weight:700">Beli Serial</a>, kirim emailnya, lalu ikuti instruksi pembayaran di balasan email. Serial berformat RKSR-XXXX-XXXX-XXXX dikirim ke email kamu setelah pembayaran terkonfirmasi.</p></div>
+          <div class="a"><p>Bisa lewat WhatsApp atau email. Isi formulir di bagian <a href="#beli" style="color:var(--brand);font-weight:700">Beli Serial</a>, lalu klik <b>Kirim Pesanan via WhatsApp</b> — WhatsApp terbuka ke <b>0813-8392-9035</b> dengan rincian pesanan yang sudah terisi otomatis, tinggal kirim. Atau kirim via email ke <b>ryanadiwinoto@gmail.com</b>. Ikuti instruksi pembayaran di balasan, serial berformat RKSR-XXXX-XXXX-XXXX dikirim ke email kamu setelah pembayaran terkonfirmasi.</p></div>
         </details>
         <details>
           <summary>HP apa saja yang bisa memasang R-kasir? <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -917,10 +930,13 @@
         <span class="px-glow glow-c" data-px="0.22" aria-hidden="true"></span>
         <span class="px-glow glow-d" data-px="-0.26" aria-hidden="true"></span>
         <h2>Mulai rapikan kasir toko kamu bulan ini</h2>
-        <p>Rp10.000/bulan untuk kasir, stok, kasbon, dan laporan yang tercatat rapi. Pesan serialnya lewat email sekarang.</p>
-        <a class="btn" href="#beli">Pesan Serial via Email
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+        <p>Rp10.000/bulan untuk kasir, stok, kasbon, dan laporan yang tercatat rapi. Pesan serialnya lewat WhatsApp atau email sekarang.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+          <a class="btn" href="#beli">Pesan Serial via WhatsApp
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn" href="https://wa.me/6281383929035?text=Halo%2C%20saya%20mau%20pesan%20serial%20R-kasir." target="_blank" rel="noopener" style="background:#25D366;color:#062E16">Chat WhatsApp Langsung</a>
+        </div>
       </div>
     </div>
   </section>
@@ -932,6 +948,10 @@
   </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/6281383929035?text=Halo%2C%20saya%20mau%20pesan%20serial%20R-kasir." target="_blank" rel="noopener" aria-label="Chat WhatsApp untuk pesan serial R-kasir" title="Pesan via WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -939,6 +959,7 @@
   "use strict";
   var HARGA = 10000;
   var EMAIL_TUJUAN = "ryanadiwinoto@gmail.com";
+  var WA_TUJUAN = "6281383929035";
 
   /* ---------- Tema terang / gelap (default: terang, tersimpan di localStorage) ---------- */
   var THEME_KEY = "rkasir-theme";
@@ -1135,17 +1156,16 @@
     }
   });
 
-  /* ---------- Order form -> mailto ---------- */
+  /* ---------- Order form -> WhatsApp & mailto ---------- */
   var form = document.getElementById("order-form");
   var preview = document.getElementById("mail-preview");
-  form.addEventListener("submit", function(ev){
-    ev.preventDefault();
+  function buildOrder(){
     var nama = document.getElementById("f-nama").value.trim();
     var toko = document.getElementById("f-toko").value.trim();
     var email = document.getElementById("f-email").value.trim();
     var bulan = parseInt(formDurasi.value, 10) || 1;
     var catatan = document.getElementById("f-catatan").value.trim();
-    if(!nama || !toko || !email){ showToast("Lengkapi dulu nama, nama toko, dan email kamu."); return; }
+    if(!nama || !toko || !email){ showToast("Lengkapi dulu nama, nama toko, dan email kamu."); return null; }
     var total = rp(HARGA * bulan);
     var bodyLines = [
       "Halo, saya mau pesan serial R-kasir.",
@@ -1154,16 +1174,35 @@
       "Nama toko: " + toko,
       "Email penerima serial: " + email,
       "Paket: R-kasir — " + bulan + " bulan",
+      "Durasi: " + bulan + " bulan",
       "Total: " + total + " (Rp10.000 x " + bulan + " bulan)",
       catatan ? "Catatan: " + catatan : null,
       "",
       "Mohon info cara pembayarannya. Terima kasih."
     ].filter(function(x){ return x !== null; });
-    var subject = "Pesan Serial R-kasir — " + toko + " (" + bulan + " bulan)";
-    preview.textContent = "Isi email yang akan terkirim:\n\nSubjek: " + subject + "\n\n" + bodyLines.join("\n");
+    return { nama: nama, toko: toko, email: email, bulan: bulan, catatan: catatan, total: total, bodyLines: bodyLines, subject: "Pesan Serial R-kasir — " + toko + " (" + bulan + " bulan)" };
+  }
+  var btnWa = document.getElementById("btn-wa");
+  if(btnWa){
+    btnWa.addEventListener("click", function(){
+      var order = buildOrder();
+      if(!order) return;
+      var waText = order.bodyLines.join("\n");
+      preview.textContent = "Pesan WhatsApp yang akan terkirim ke 0813-8392-9035:\n\n" + waText;
+      preview.classList.add("show");
+      var waUrl = "https://wa.me/" + WA_TUJUAN + "?text=" + encodeURIComponent(waText);
+      window.open(waUrl, "_blank", "noopener");
+      showToast("WhatsApp dibuka — tinggal tekan Kirim di sana.");
+    });
+  }
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var order = buildOrder();
+    if(!order) return;
+    preview.textContent = "Isi email yang akan terkirim:\n\nSubjek: " + order.subject + "\n\n" + order.bodyLines.join("\n");
     preview.classList.add("show");
     var mailLink = document.createElement("a");
-    mailLink.href = "mailto:" + EMAIL_TUJUAN + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyLines.join("\n"));
+    mailLink.href = "mailto:" + EMAIL_TUJUAN + "?subject=" + encodeURIComponent(order.subject) + "&body=" + encodeURIComponent(order.bodyLines.join("\n"));
     mailLink.style.display = "none";
     document.body.appendChild(mailLink);
     mailLink.click();
